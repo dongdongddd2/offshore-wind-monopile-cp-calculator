@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DNV-RP-B401 (2021) &amp; DNV-ST-0126 Offshore Wind Monopile, Transition Piece &amp; Jacket Cathodic Protection Calculator | CathPro</title>
+  <meta name="description" content="Authoritative zero-dependency offshore wind foundation cathodic protection calculator per DNV-RP-B401 (May 2021) and DNV-ST-0126. Sizes external TP anode cages and sub-LAT monopile rings, models internal confined water column Al3+ acidification and H2 gas venting (L/day), and rolls up 1-120 WTG wind-farm MTO gross tonnage and 20GP containers across 23 verified CathPro SKUs.">
+  <meta name="keywords" content="offshore wind monopile cathodic protection calculator, DNV-RP-B401 2021 monopile internal external sacrificial anode sizing, DNV-ST-0126 transition piece anode cage design, monopile internal water column acidification hydrogen venting CP, 27 year 30 year offshore wind turbine foundation aluminum anodes, XXL monopile anode cage MTO, Ag/AgCl seawater reference electrode">
+  <meta name="author" content="CathPro Engineering Desk (Jiaozuo Huayu Magnesium Co., Ltd.)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/">
+
+  <!-- OpenGraph & Twitter Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DNV-RP-B401 (2021) &amp; DNV-ST-0126 Offshore Wind Monopile &amp; Jacket Aluminum Anode Sizing Calculator">
+  <meta property="og:description" content="External seawater/scour/mud TP anode cage solver + internal confined monopile Al3+ acidification &amp; H2 evolution venting check + full 1-120 WTG wind-farm array MTO roll-up.">
+  <meta property="og:url" content="https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/">
+  <meta property="og:site_name" content="CathPro Offshore Wind Cathodic Protection">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Offshore Wind Monopile, TP &amp; Jacket CP Calculator (DNV-RP-B401 2021 / DNV-ST-0126)">
+  <meta name="twitter:description" content="Sizes 27-yr &amp; 30-yr external anode cages and internal monopile strings, checks internal pH drop and H2 venting rate, and exports 1-120 WTG wind-farm MTO.">
+
+  <!-- Structured Data: SoftwareApplication + Dataset + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "DNV-RP-B401 (2021) & DNV-ST-0126 Offshore Wind Turbine Monopile, Transition Piece & Jacket Foundation External + Internal Aluminum Anode Sizing Calculator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All (Browser-Native Zero-Dependency Web Application)",
+        "url": "https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Exact conical frustum and cylindrical area integration for 5.0-11.5 m XXL monopiles, transition pieces, scour rock-dump armor, driven seabed mud (20-45 m), and 4-leg wind jackets",
+          "External anode cage and sub-LAT ring dual/triple verification per DNV-RP-B401 (May 2021) Category II/III vs uncoated monopile CAPEX trade-off at 25, 27, 30, and 35 years",
+          "Internal confined monopile water column solver checking Al3+ hydrolysis acidification against seawater carbonate alkalinity and calculating Faraday H2 gas evolution (L/day) and 10% LEL passive air-gap venting flow (m3/h) per DNV-RP-B401 Sec. 6.7",
+          "Full wind-farm array MTO roll-up across 1 to 120 WTGs outputting HYAL anode quantities, permanent Ag/AgCl monitoring electrodes, total shipment gross tonnage (MT), fumigation-free plywood crates (<= 1,500 kg gross/crate), and 20GP FCL container count"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "url": "https://www.cathprocp.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-159-7878-1890",
+            "email": "sales@cathprocp.com",
+            "contactType": "Foundry Engineering & Offshore Wind Export Desk"
+          }
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "CathPro Open Offshore Wind Monopile, Transition Piece & Jacket HYAL Aluminum Anode & Ag/AgCl Monitoring Specification Dataset",
+        "description": "Machine-readable specifications for 22 CathPro Stand-Off and Flush HYAL Al-Zn-In sacrificial aluminum anodes (unit assembly gross weight, nominal unit capacity kAh, dimensions mm) plus permanent seawater Ag/AgCl reference electrode CP-REF-AGAGCL-SW.",
+        "url": "https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/offshore_wind_aluminum_skus.json",
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "./offshore_wind_aluminum_skus.json"
+        },
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {
+          "@type": "Organization",
+          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "url": "https://www.cathprocp.com/aluminum-anode-manufacturer-china.html"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How did DNV-RP-B401 (May 2021) change coating breakdown factors for coated offshore wind monopiles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV-RP-B401 (May 2021) Table 6-5 updated linear coating breakdown constants f_c(t) = a + b*t for high-build offshore epoxy systems. For Category III marine coatings (>= 350 um), initial breakdown is a = 0.02 with annual degradation b = 0.008/yr in water depths <= 30 m and b = 0.006/yr in depths > 30 m, yielding 27-year mean breakdown of 10.1% to 12.8% compared to 100% bare demand on uncoated submerged monopiles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do sealed uncoated internal monopile compartments suffer seawater acidification and hydrogen gas accumulation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In a sealed internal monopile water column without tidal water exchange, high galvanic current on bare internal steel dissolves Al3+ ions whose hydrolysis (Al3+ + 3H2O -> Al(OH)3 + 3H+), paired with calcareous CaCO3/Mg(OH)2 wall precipitation of cathodic OH- and air-gap oxygen ingress, exhausts the 2.3 meq/L natural carbonate alkalinity buffer of confined seawater. Bulk pH can drop to 4.3-5.2, accelerating proton reduction (2H+ + 2e- -> H2) and anodic self-corrosion at ~11-13 L H2/day per Ampere, requiring internal Category III coating, controlled water replenishment, and passive air-gap venting below the airtight platform deck per DNV-RP-B401 Sec. 6.7."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does end-of-life Modified Dwight current output govern over Faraday charge capacity on offshore wind anode cages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "End-of-life current output governs whenever elevated water resistivity (such as Baltic Sea brackish sites at 0.7-1.2 ohm-m) or compact transition-piece anode-cage clustering (1.15x-1.25x mutual current-field crowding factor) raises depleted anode resistance R_a,f = rho/(2*pi*L_f)*(ln(4*L_f/r_f) - 1), limiting single-anode current output I_a,f = 0.25 V / R_a,f at Year 27-30 repolarization demand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact certification scope of DNV Type Approval Certificate TAS0000505?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DNV Type Approval Certificate TAS0000505 (valid 2025-09-19 to 2030-09-18) covers the HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and foundation installation are assessed separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --navy-950: #070d19;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --border-strong: #94a3b8;
+      --border-base: #cbd5e1;
+      --border-light: #e2e8f0;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --emerald-700: #15803d;
+      --emerald-800: #166534;
+      --emerald-50: #f0fdf4;
+      --emerald-200: #bbf7d0;
+      --amber-800: #92400e;
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --red-700: #b91c1c;
+      --red-800: #991b1b;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --target-size: 38px;
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--navy-900);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      margin-block: 0 0.5rem;
+      line-height: 1.25;
+      color: var(--navy-900);
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    :where(a, code, .wrap-anywhere) {
+      overflow-wrap: anywhere;
+    }
+
+    img, svg {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sky-600);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin-inline: auto;
+      padding-inline: clamp(0.75rem, 2.2vw, 1.75rem);
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #f8fafc;
+      border-block-end: 2px solid var(--sky-600);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding-block: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.06rem;
+      min-block-size: var(--target-size);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .std-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.48rem;
+      border-radius: 4px;
+      background: var(--navy-800);
+      color: #7dd3fc;
+      border: 1px solid #334155;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.45rem;
+    }
+
+    .header-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--radius-sm);
+      min-block-size: var(--target-size);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-nav a:hover {
+      color: #ffffff;
+      background: var(--navy-800);
+    }
+
+    .header-nav .wa-header-btn {
+      background: var(--emerald-700);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .header-nav .wa-header-btn:hover {
+      background: var(--emerald-800);
+    }
+
+    /* Hero & DNV Scope Notice */
+    .hero-band {
+      background: var(--bg-surface);
+      border-block-end: 1px solid var(--border-base);
+      padding-block: 1.25rem 1.15rem;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-block-end: 0.5rem;
+    }
+
+    .eyebrow-tag {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.18rem 0.52rem;
+      border-radius: 4px;
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-200);
+    }
+
+    .hero-title {
+      font-size: clamp(1.3rem, 2.35vw, 1.92rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-block-end: 0.45rem;
+    }
+
+    .hero-sub {
+      margin-block: 0 0.85rem;
+      color: var(--slate-600);
+      font-size: 0.94rem;
+      max-width: 105ch;
+    }
+
+    .dnv-notice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      border-inline-start: 4px solid var(--sky-600);
+      font-size: 0.82rem;
+      color: var(--navy-800);
+    }
+
+    .dnv-notice-bar a {
+      color: var(--sky-700);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Preset Strip */
+    .preset-section {
+      margin-block-start: 1rem;
+    }
+
+    .preset-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-600);
+      margin-block-end: 0.45rem;
+      display: block;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 0.55rem;
+    }
+
+    .preset-btn {
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--navy-900);
+      min-block-size: var(--target-size);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--sky-600);
+      background: var(--sky-50);
+    }
+
+    .preset-btn.active {
+      background: var(--sky-50);
+      border-color: var(--sky-600);
+      box-shadow: inset 0 0 0 1px var(--sky-600);
+    }
+
+    .preset-btn strong {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--navy-900);
+      margin-block-end: 0.15rem;
+    }
+
+    .preset-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      font-family: var(--font-mono);
+    }
+
+    /* Main Workspace Layout */
+    .main-workspace {
+      padding-block: 1.15rem 2.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1080px) {
+      .main-workspace {
+        grid-template-columns: minmax(0, 445px) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(0.85rem, 1.8vw, 1.2rem);
+      min-inline-size: 0;
+    }
+
+    .card + .card {
+      margin-block-start: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.75rem;
+      padding-block-end: 0.6rem;
+      margin-block-end: 0.8rem;
+      border-block-end: 1px solid var(--border-light);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--navy-900);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--sky-700);
+      background: var(--sky-50);
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--sky-200);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.72rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      min-inline-size: 0;
+    }
+
+    .field.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy-800);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .unit-tag {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--slate-500);
+      font-size: 0.74rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      max-inline-size: 100%;
+      min-block-size: var(--target-size);
+      padding: 0.42rem 0.6rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--navy-900);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    .field select {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--sky-600);
+      outline: 2px solid var(--sky-600);
+      outline-offset: 1px;
+    }
+
+    .field-hint {
+      font-size: 0.73rem;
+      color: var(--slate-500);
+      line-height: 1.35;
+    }
+
+    .derived-strip {
+      margin-block-start: 0.65rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--navy-800);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    @media (min-width: 580px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-inline-start: 4px solid var(--sky-600);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.9rem;
+      box-shadow: var(--shadow-card);
+      min-inline-size: 0;
+    }
+
+    .kpi-card.kpi-emerald {
+      border-inline-start-color: var(--emerald-700);
+    }
+
+    .kpi-card.kpi-amber {
+      border-inline-start-color: var(--amber-700);
+    }
+
+    .kpi-card.kpi-red {
+      border-inline-start-color: var(--red-700);
+      background: var(--red-50);
+    }
+
+    .kpi-card.kpi-navy {
+      border-inline-start-color: var(--navy-900);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--slate-600);
+      margin-block-end: 0.25rem;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: clamp(1.18rem, 1.9vw, 1.48rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+      margin-block-end: 0.25rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--slate-600);
+      line-height: 1.38;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.14rem 0.44rem;
+      border-radius: 4px;
+    }
+
+    .pill-ok {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .pill-warn {
+      background: var(--amber-50);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+    }
+
+    .pill-danger {
+      background: var(--red-50);
+      color: var(--red-800);
+      border: 1px solid var(--red-200);
+    }
+
+    .pill-info {
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-200);
+    }
+
+    /* Blueprint + Internal Electrochemistry Split */
+    .visual-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 860px) {
+      .visual-split {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .blueprint-box {
+      background: #0b1526;
+      border: 1px solid #1e293b;
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      color: #e2e8f0;
+      align-self: start;
+    }
+
+    .blueprint-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.35rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #94a3b8;
+      margin-block-top: 0.45rem;
+      padding-block-start: 0.45rem;
+      border-block-start: 1px solid #1e293b;
+    }
+
+    /* Internal Acidification & H2 Venting Panel */
+    .advisory-panel {
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      border: 1px solid var(--border-base);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .advisory-panel.adv-safe {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200);
+    }
+
+    .advisory-panel.adv-warn {
+      background: var(--amber-50);
+      border-color: var(--amber-200);
+    }
+
+    .advisory-panel.adv-danger {
+      background: var(--red-50);
+      border-color: var(--red-200);
+    }
+
+    .metric-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.42rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 0.6rem;
+      padding: 0.38rem 0.55rem;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+    }
+
+    .metric-row .m-key {
+      color: var(--navy-800);
+      font-weight: 600;
+    }
+
+    .metric-row .m-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* Responsive Tables (Modern Web Guidance Pattern) */
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.81rem;
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--navy-900);
+      color: #f8fafc;
+      text-align: left;
+      font-weight: 600;
+      padding: 0.5rem 0.52rem;
+      font-size: 0.74rem;
+      line-height: 1.25;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.48rem 0.52rem;
+      border-block-end: 1px solid var(--border-light);
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    tbody tr:hover {
+      background: var(--sky-50);
+    }
+
+    tbody tr.row-selected {
+      background: #e0f2fe;
+    }
+
+    tbody tr.row-total th,
+    tbody tr.row-total td {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      border-block-start: 2px solid var(--navy-800);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    thead th.num-col {
+      text-align: right;
+    }
+
+    @container (width < 560px) {
+      table.stack-mobile,
+      table.stack-mobile thead,
+      table.stack-mobile tbody,
+      table.stack-mobile tr,
+      table.stack-mobile th,
+      table.stack-mobile td {
+        display: block;
+      }
+
+      table.stack-mobile thead {
+        display: none;
+      }
+
+      table.stack-mobile tbody tr {
+        border-block-end: 2px solid var(--border-base);
+        padding: 0.45rem 0.55rem;
+      }
+
+      table.stack-mobile tbody th {
+        background: var(--bg-subtle);
+        border-radius: 4px;
+        padding: 0.38rem 0.5rem;
+        margin-block-end: 0.25rem;
+        border-block-end: none;
+      }
+
+      table.stack-mobile tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 0.6rem;
+        padding: 0.28rem 0.35rem;
+        text-align: right;
+        white-space: normal;
+      }
+
+      table.stack-mobile tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        color: var(--slate-600);
+        text-align: left;
+      }
+    }
+
+    .pick-btn {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--sky-600);
+      background: #ffffff;
+      color: var(--sky-700);
+      cursor: pointer;
+      min-block-size: 32px;
+    }
+
+    .pick-btn:hover,
+    .pick-btn.active {
+      background: var(--sky-600);
+      color: #ffffff;
+    }
+
+    /* High-Conversion Action Panel */
+    .cta-panel {
+      background: linear-gradient(135deg, #091324 0%, #0f172a 65%, #13233f 100%);
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: clamp(1rem, 2.2vw, 1.45rem);
+      border: 1px solid #1e3a5f;
+      margin-block-start: 1rem;
+    }
+
+    .cta-panel h2,
+    .cta-panel h3 {
+      color: #ffffff;
+    }
+
+    .cta-preview-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #bae6fd;
+      margin-block: 0.7rem 0.9rem;
+      line-height: 1.45;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      min-block-size: 44px;
+      font-family: inherit;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #22c55e;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+    }
+
+    .btn-mail {
+      background: var(--sky-600);
+      color: #ffffff;
+    }
+
+    .btn-mail:hover {
+      background: var(--sky-700);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .official-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 0.55rem;
+      margin-block-start: 1rem;
+      padding-block-start: 0.9rem;
+      border-block-start: 1px solid #1e293b;
+    }
+
+    .official-link-card {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      min-block-size: var(--target-size);
+    }
+
+    .official-link-card:hover {
+      border-color: #38bdf8;
+      background: rgba(30, 41, 59, 1);
+    }
+
+    .official-link-card strong {
+      display: block;
+      color: #7dd3fc;
+      font-size: 0.81rem;
+      margin-block-end: 0.1rem;
+    }
+
+    /* Engineering Methodology & FAQ Section */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1rem;
+      margin-block-end: 2rem;
+    }
+
+    .formula-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--navy-900);
+      margin-block: 0.45rem;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-950);
+      color: #94a3b8;
+      border-block-start: 1px solid #1e293b;
+      padding-block: 1.5rem;
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+      font-size: 0.8rem;
+    }
+
+    .site-footer a {
+      color: #7dd3fc;
+    }
+
+    /* Print Calculation Sheet */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .site-header,
+      .preset-section,
+      .cta-actions,
+      .pick-btn,
+      .no-print {
+        display: none !important;
+      }
+      .main-workspace,
+      .visual-split {
+        display: block;
+      }
+      .card,
+      .kpi-card,
+      .cta-panel {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+        margin-block-end: 10pt;
+      }
+      .cta-panel {
+        background: #ffffff;
+        color: #000000;
+      }
+      .cta-panel h2, .cta-panel h3, .official-link-card strong {
+        color: #000000;
+      }
+      .cta-preview-box, .official-link-card {
+        background: #f8fafc;
+        color: #0f172a;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+          <span class="brand-mark" aria-hidden="true">CP</span>
+          <span>CathPro Offshore Wind CP</span>
+        </a>
+        <span class="std-pill">DNV-RP-B401 (2021)</span>
+        <span class="std-pill">DNV-ST-0126</span>
+      </div>
+      <nav class="header-nav" aria-label="Offshore Wind Engineering Navigation">
+        <a href="#calculator-workspace">Calculator</a>
+        <a href="#wind-farm-mto">Wind-Farm MTO</a>
+        <a href="#sku-matrix">23-SKU Matrix</a>
+        <a href="./offshore_wind_aluminum_skus.json" target="_blank" rel="noopener">JSON Dataset</a>
+        <a class="wa-header-btn" id="header-wa-link" href="https://wa.me/8615978781890" target="_blank" rel="noopener">WhatsApp MTO Desk</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-tag">XXL Monopile (5.0-11.5 m OD)</span>
+        <span class="eyebrow-tag">Transition Piece Anode Cage</span>
+        <span class="eyebrow-tag">Internal pH &amp; H2 Venting (Sec. 6.7)</span>
+        <span class="eyebrow-tag">1-120 WTG Array MTO</span>
+      </div>
+      <h1 class="hero-title">Offshore Wind Turbine Monopile, Transition Piece &amp; Jacket External + Internal Aluminum Anode Sizing Calculator</h1>
+      <p class="hero-sub">
+        Physics-based <strong>DNV-RP-B401 (May 2021)</strong> and <strong>DNV-ST-0126</strong> galvanic cathodic protection solver for offshore wind EPCs and foundation designers. Separately verifies external seawater, scour rock-dump, and driven seabed mud anode cages against internal confined water-column <code>Al3+</code> hydrolysis acidification and Faraday <code>H2</code> gas evolution (<code>L/day</code>), then rolls up full wind-farm gross tonnage (<code>MT</code>) and <code>20GP</code> container loads.
+      </p>
+
+      <div class="dnv-notice-bar" role="note" aria-label="DNV TAS0000505 Scope Notice">
+        <div>
+          <strong>DNV TAS0000505 Material-Only Scope Notice:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (valid 2025-09-19 to 2030-09-18) covers the <strong>HYAL Al-Zn-In sacrificial-anode alloy material only</strong>; finished-anode geometry and foundation installation are assessed separately. Permanent seawater <code>Ag/AgCl</code> reference cells (<code>CP-REF-AGAGCL-SW</code>) are supplied as <strong>Supplier (Documented Project Package)</strong>.
+        </div>
+        <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">Verify TAS0000505 on DNV Approval Finder</a>
+      </div>
+
+      <div class="preset-section">
+        <span class="preset-label">1-Click Offshore Wind Farm Benchmark Presets:</span>
+        <div class="preset-grid" role="group" aria-label="Offshore Wind Benchmark Presets">
+          <button type="button" class="preset-btn active" data-preset="north_sea_15mw">
+            <strong>1. North Sea 15 MW XXL Monopile + TP</strong>
+            <span>50 WTGs · 9.5 m OD · Cat III Ext + Sealed Cat III Int · 27 yr</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="uncoated_xxl_tradeoff">
+            <strong>2. Uncoated XXL Monopile CAPEX Trade-Off</strong>
+            <span>64 WTGs · 10.5 m OD · Bare Submerged + Sealed Bare Int · 27 yr</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="baltic_brackish_array">
+            <strong>3. Baltic Brackish Monopile Array</strong>
+            <span>35 WTGs · 8.5 m OD · 0.95 ohm-m EoL Dwight Governed · 30 yr</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="deepwater_4leg_jacket">
+            <strong>4. Deepwater 4-Leg Wind Jacket</strong>
+            <span>40 WTGs · 55 m Depth · 4-Leg Braced Jacket + Pin Piles · 30 yr</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="calculator-workspace">
+    <div class="main-workspace">
+      <!-- LEFT COLUMN: ENGINEERING INPUTS -->
+      <aside aria-label="Foundation Geometry and Cathodic Protection Inputs">
+        <!-- Card 1: Foundation Geometry & Wind Farm Array -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="step-num">1</span> Foundation Geometry &amp; Array</h2>
+            <span class="card-badge">DNV-ST-0126</span>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field span-full">
+              <label for="foundation-type">Foundation Substructure Architecture</label>
+              <select id="foundation-type">
+                <option value="monopile_tp" selected>XXL Monopile + Transition Piece (TP Anode Cage)</option>
+                <option value="monopile_tpless">TP-Less Single-Piece XXL Monopile (Sub-LAT Rings)</option>
+                <option value="jacket_4leg">4-Leg Offshore Wind Jacket + Driven Pin Piles</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="wtg-count">Wind Farm Array <span class="unit-tag">1-120 WTGs</span></label>
+              <input type="number" id="wtg-count" min="1" max="120" step="1" value="50">
+            </div>
+
+            <div class="field">
+              <label for="design-life">Design Service Life <span class="unit-tag">years</span></label>
+              <select id="design-life">
+                <option value="25">25 Years (Standard)</option>
+                <option value="27" selected>27 Years (25+2 yr)</option>
+                <option value="30">30 Years (Extended)</option>
+                <option value="35">35 Years (XXL Life)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pile-od" id="label-pile-od">Monopile Outer Dia OD <span class="unit-tag">5.0-11.5 m</span></label>
+              <input type="number" id="pile-od" min="5.0" max="11.5" step="0.1" value="9.5">
+            </div>
+
+            <div class="field">
+              <label for="top-od">Upper TP / Splash OD <span class="unit-tag">4.5-11.5 m</span></label>
+              <input type="number" id="top-od" min="4.5" max="11.5" step="0.1" value="8.0">
+            </div>
+
+            <div class="field">
+              <label for="wall-wt">Wall Thickness WT <span class="unit-tag">60-120 mm</span></label>
+              <input type="number" id="wall-wt" min="60" max="120" step="1" value="95">
+            </div>
+
+            <div class="field">
+              <label for="water-depth">Mean Water Depth <span class="unit-tag">15-65 m</span></label>
+              <input type="number" id="water-depth" min="15" max="65" step="0.5" value="34.0">
+            </div>
+
+            <div class="field">
+              <label for="tidal-zone">Tidal &amp; Splash Zone <span class="unit-tag">m</span></label>
+              <input type="number" id="tidal-zone" min="1.5" max="10.0" step="0.5" value="4.5">
+            </div>
+
+            <div class="field">
+              <label for="scour-depth">Scour Rock-Dump <span class="unit-tag">0-4.5 m</span></label>
+              <input type="number" id="scour-depth" min="0.0" max="4.5" step="0.2" value="2.5">
+            </div>
+
+            <div class="field">
+              <label for="mud-depth">Embedded Mud Depth <span class="unit-tag">20-45 m</span></label>
+              <input type="number" id="mud-depth" min="20" max="45" step="0.5" value="32.0">
+            </div>
+
+            <div class="field">
+              <label for="appurt-pct">Cage &amp; J-Tube Steel <span class="unit-tag">%</span></label>
+              <input type="number" id="appurt-pct" min="5" max="25" step="1" value="10">
+            </div>
+          </div>
+
+          <div class="derived-strip" id="geometry-live-strip" aria-live="polite">
+            <span>Inner Bore ID: <strong>9.31 m</strong></span>
+            <span>Confined Water: <strong>2,421 m³</strong></span>
+          </div>
+        </div>
+
+        <!-- Card 2: External Seawater, Coating & Cage Anode -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="step-num">2</span> External Anode Cage &amp; Coating</h2>
+            <span class="card-badge">B401 (2021) Table 6-5</span>
+          </div>
+          <div class="form-grid cols-2">
+            <div class="field span-full">
+              <label for="climate-preset">Climatic Offshore Wind Basin</label>
+              <select id="climate-preset">
+                <option value="north_sea" selected>North Sea / Atlantic Temperate (7-12 °C · 0.30 Ω·m)</option>
+                <option value="baltic_brackish">Baltic Sea Brackish Basin (7-12 °C · 0.95 Ω·m)</option>
+                <option value="us_east_coast">US East Coast Temperate (12-20 °C · 0.26 Ω·m)</option>
+                <option value="taiwan_strait">Taiwan Strait Subtropical (20-25 °C · 0.22 Ω·m)</option>
+                <option value="arctic_cold">Northern / Sub-Arctic Cold (&lt; 7 °C · 0.35 Ω·m)</option>
+                <option value="custom_env">Custom Resistivity &amp; Current Densities</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rho-ext">Seawater ρ_ext <span class="unit-tag">Ω·m</span></label>
+              <input type="number" id="rho-ext" min="0.15" max="3.00" step="0.02" value="0.30">
+            </div>
+
+            <div class="field">
+              <label for="i-mud">Seabed Mud i_mud <span class="unit-tag">mA/m²</span></label>
+              <input type="number" id="i-mud" min="10" max="40" step="1" value="20">
+            </div>
+
+            <div class="field">
+              <label for="i-ci">Bare Initial i_ci <span class="unit-tag">mA/m²</span></label>
+              <input type="number" id="i-ci" min="80" max="250" step="5" value="150">
+            </div>
+
+            <div class="field">
+              <label for="i-cm">Bare Mean i_cm <span class="unit-tag">mA/m²</span></label>
+              <input type="number" id="i-cm" min="40" max="140" step="5" value="75">
+            </div>
+
+            <div class="field">
+              <label for="i-cf">Bare Final i_cf <span class="unit-tag">mA/m²</span></label>
+              <input type="number" id="i-cf" min="60" max="180" step="5" value="100">
+            </div>
+
+            <div class="field">
+              <label for="driving-v">Driving ΔE <span class="unit-tag">V vs Ag/AgCl</span></label>
+              <input type="number" id="driving-v" min="0.15" max="0.30" step="0.01" value="0.25">
+            </div>
+
+            <div class="field span-full">
+              <label for="ext-coating">External Monopile / Jacket Coating System</label>
+              <select id="ext-coating">
+                <option value="cat3_sub_bare_mud" selected>Category III Epoxy (&gt;= 350 µm) + Uncoated Driven Mud</option>
+                <option value="cat2_sub_bare_mud">Category II Epoxy (&gt;= 250 µm) + Uncoated Driven Mud</option>
+                <option value="tp_coated_bare_pile">Coated TP Only + Uncoated Bare Submerged Monopile &amp; Mud</option>
+                <option value="full_cat3_driven">Full Category III incl. Driven Mud (15% Pile-Driving Abrasion)</option>
+              </select>
+            </div>
+
+            <div class="field span-full">
+              <label for="cage-crowding">External Anode Cage / Ring Arrangement</label>
+              <select id="cage-crowding">
+                <option value="1.25" selected>Compact TP Anode Cage Cluster (1.25× mutual crowding R_a)</option>
+                <option value="1.15">Wide-Spaced Sub-LAT Monopile Rings (1.15× ring proximity R_a)</option>
+                <option value="1.00">Distributed 4-Leg Wind Jacket Stand-Off (1.00× open Dwight)</option>
+              </select>
+            </div>
+
+            <div class="field span-full">
+              <label for="ext-sku">External HYAL Stand-Off Anode SKU</label>
+              <select id="ext-sku"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Internal Confined Water Column & Monitoring -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span class="step-num">3</span> Internal Compartment &amp; Monitoring</h2>
+            <span class="card-badge">B401 Sec. 6.7</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="int-mode">Internal Monopile Water Column &amp; J-Tube Seal Mode</label>
+              <select id="int-mode">
+                <option value="sealed_cat3" selected>Sealed J-Tube / CPS + Internal Cat III Coating (Low H2)</option>
+                <option value="replenished_cat3">Water-Replenished (&gt;= 2%/day Tidal Flush) + Internal Cat III</option>
+                <option value="sealed_bare">Sealed Confined Column + Uncoated Internal Steel (High H2 / Acid Risk)</option>
+                <option value="replenished_bare">Water-Replenished + Uncoated Internal Steel</option>
+              </select>
+              <span class="field-hint">Checks confined <code>Al3+</code> hydrolysis pH drop and Faraday <code>H2</code> gas generation below the airtight TP deck.</span>
+            </div>
+
+            <div class="field">
+              <label for="int-sku">Internal HYAL String / Flush Anode SKU</label>
+              <select id="int-sku"></select>
+            </div>
+
+            <div class="field">
+              <label for="mon-mode">Permanent Ag/AgCl Reference Cell Strategy (CP-REF-AGAGCL-SW)</label>
+              <select id="mon-mode">
+                <option value="rep_20pct" selected>Representative 20% WTG Array (2 Ext + 2 Int cells on 20% WTGs)</option>
+                <option value="all_dual">100% WTG Dual Monitoring (1 Ext + 2 Int cells on every WTG)</option>
+                <option value="all_internal">100% WTG Internal Compartment Only (2 Int cells per WTG)</option>
+                <option value="rov_only">Unmonitored / Periodic ROV Drop-Cell Survey Only (0 permanent)</option>
+              </select>
+              <span class="field-hint"><code>CP-REF-AGAGCL-SW</code> supplied under <strong>Supplier (Documented Project Package)</strong>, 2.13 kg unit gross.</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: ENGINEERING RESULTS, SVG BLUEPRINT, ACIDIFICATION/H2 & MTO -->
+      <div class="results-column">
+        <!-- Top 4 Executive KPI Cards -->
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi-card" id="kpi-ext-card">
+            <div class="kpi-label">External Cage / Ring (Per WTG)</div>
+            <div class="kpi-val" id="kpi-ext-qty">20 pcs × CP-AS-183</div>
+            <div class="kpi-sub" id="kpi-ext-sub">4.05 MT/WTG gross · Charge Governed</div>
+          </div>
+
+          <div class="kpi-card kpi-emerald" id="kpi-int-card">
+            <div class="kpi-label">Internal Compartment (Per WTG)</div>
+            <div class="kpi-val" id="kpi-int-qty">36 pcs × CP-AF-20</div>
+            <div class="kpi-sub" id="kpi-int-sub">0.77 MT/WTG gross · pH 6.5 · 62 L/day H2</div>
+          </div>
+
+          <div class="kpi-card kpi-navy">
+            <div class="kpi-label" id="kpi-farm-label">Full Wind Farm Total (50 WTGs)</div>
+            <div class="kpi-val" id="kpi-farm-tons">241.3 MT Gross</div>
+            <div class="kpi-sub" id="kpi-farm-sub">2,800 HYAL anodes · 162 crates · 11 × 20GP</div>
+          </div>
+
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-label">Coated Cat III vs. Bare Monopile</div>
+            <div class="kpi-val" id="kpi-coat-delta">-784.5 MT Saved</div>
+            <div class="kpi-sub" id="kpi-coat-sub">External Cat III cuts farm external anode mass by 79% vs bare submerged shaft</div>
+          </div>
+        </div>
+
+        <!-- SVG XXL Monopile Blueprint + Internal Acidification & H2 Venting Split -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">XXL Monopile &amp; Transition Piece CP Elevation + Internal Acidification &amp; H2 Venting Check</h2>
+            <span class="card-badge" id="blueprint-badge">OD 9.5 m · Depth 34.0 m · 27 yr</span>
+          </div>
+
+          <div class="visual-split">
+            <!-- Dynamic SVG Elevation Blueprint -->
+            <div class="blueprint-box">
+              <svg id="monopile-svg" viewBox="0 0 600 540" width="600" height="540" role="img" aria-labelledby="svg-bp-title svg-bp-desc">
+                <title id="svg-bp-title">Offshore Wind XXL Monopile, Transition Piece, External Anode Cage, and Internal Confined Water Column Elevation</title>
+                <desc id="svg-bp-desc">Dynamic cross-sectional engineering schematic showing LAT datum, external sub-LAT HYAL anode cage, scour protection rock-dump, seabed mudline, internal confined water column, J-tube, passive H2 air-gap vents, and permanent Ag/AgCl reference cells.</desc>
+              </svg>
+              <div class="blueprint-caption">
+                <span id="svg-cap-left">Datum: LAT = 0.0 m | External Cage: -3.5 m to -9.0 m LAT</span>
+                <span id="svg-cap-right">Ag/AgCl Reference Cells: Int + Ext SCADA</span>
+              </div>
+            </div>
+
+            <!-- Internal Water Column Acidification & H2 Evolution Advisory -->
+            <div class="advisory-panel adv-safe" id="internal-advisory-box">
+              <div>
+                <span class="status-pill pill-ok" id="int-risk-pill">DNV-RP-B401 SEC. 6.7 COMPLIANT</span>
+                <h3 style="margin-block: 0.4rem 0.2rem; font-size: 0.95rem;" id="int-adv-heading">Internal Confined Water Column Electrochemistry</h3>
+                <p style="margin: 0; font-size: 0.79rem; color: var(--navy-800);" id="int-adv-summary">
+                  Internal Category III coating restricts 27-year mean internal demand, keeping Al3+ hydrolysis within manageable alkalinity limits while passive TP louvers vent residual H2 below 10% LEL.
+                </p>
+              </div>
+
+              <ul class="metric-list">
+                <li class="metric-row">
+                  <span class="m-key">Internal Bore ID &amp; Confined Volume</span>
+                  <span class="m-val" id="m-int-vol">9.31 m · 2,421 m³</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Internal Current (I_ci / I_cm / I_cf)</span>
+                  <span class="m-val" id="m-int-cur">2.6 / 6.3 / 13.7 A</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Initial Sealed O2 Depletion Time</span>
+                  <span class="m-val" id="m-o2-days">104 days</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Al3+ Hydrolysis vs 2.3 meq/L Alkalinity</span>
+                  <span class="m-val" id="m-alk-ratio">0.94× buffer</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Projected Equilibrium Internal pH</span>
+                  <span class="m-val" id="m-int-ph">pH 6.3 - 7.0</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">H2 Evolution Rate (Mean / Peak)</span>
+                  <span class="m-val" id="m-h2-rate">66 / 143 L/day</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Min Air-Gap Vent Flow (&lt; 0.4% H2, 10% LEL)</span>
+                  <span class="m-val" id="m-vent-flow">1.49 m³/h air</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Unvented Headspace Time to 25% LEL (1% H2)</span>
+                  <span class="m-val" id="m-lel-days">48 days</span>
+                </li>
+                <li class="metric-row">
+                  <span class="m-key">Recommended Internal String Layout</span>
+                  <span class="m-val" id="m-int-strings">4 strings × 9 pcs</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Zone Surface Area, Current & Charge Integration Table -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Single-WTG External &amp; Internal Multi-Zone Current &amp; Charge Budget</h2>
+            <span class="card-badge" id="zone-life-badge">27-Year Integration (236,682 h)</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="zone-table-title" class="table-wrapper">
+            <span id="zone-table-title" style="display:none;">Single WTG Foundation Multi-Zone Wetted Area, Breakdown Factors, Current Demand, and Charge Capacity</span>
+            <table class="stack-mobile">
+              <thead>
+                <tr>
+                  <th>Foundation Elevation / Compartment Zone</th>
+                  <th class="num-col">Wetted Steel (m²)</th>
+                  <th class="num-col">Mean / Final f_c</th>
+                  <th class="num-col">Initial I_ci (A)</th>
+                  <th class="num-col">Mean I_cm (A)</th>
+                  <th class="num-col">End-of-Life I_cf (A)</th>
+                  <th class="num-col">Charge Q (kAh)</th>
+                </tr>
+              </thead>
+              <tbody id="zone-breakdown-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Full Wind-Farm Array Roll-Up MTO Table -->
+        <div class="card" id="wind-farm-mto">
+          <div class="card-header">
+            <h2 class="card-title" id="mto-card-heading">Full Wind-Farm Array Material Take-Off (50 × WTG Foundations)</h2>
+            <span class="card-badge">Fumigation-Free Plywood Crates &lt;= 1,500 kg Gross/Crate</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="mto-card-heading" class="table-wrapper">
+            <table class="stack-mobile">
+              <thead>
+                <tr>
+                  <th>CathPro SKU &amp; Assignment</th>
+                  <th>Supply Role</th>
+                  <th>Dimensions (mm)</th>
+                  <th class="num-col">Unit Gross (kg)</th>
+                  <th class="num-col">Unit Cap (kAh)</th>
+                  <th class="num-col">Qty / WTG</th>
+                  <th class="num-col">Farm Qty</th>
+                  <th class="num-col">Total Gross (MT)</th>
+                  <th class="num-col">Crates</th>
+                </tr>
+              </thead>
+              <tbody id="mto-tbody"></tbody>
+            </table>
+          </div>
+          <div class="derived-strip" id="mto-container-strip"></div>
+        </div>
+
+        <!-- Candidate SKU Comparison Matrix -->
+        <div class="card" id="sku-matrix">
+          <div class="card-header">
+            <h2 class="card-title">22-SKU HYAL Anode Optimization Matrix (External Cage &amp; Internal Compartment)</h2>
+            <span class="card-badge">Click Any SKU to Assign</span>
+          </div>
+          <div tabindex="0" role="region" aria-label="22-SKU Offshore Wind HYAL Aluminum Anode Sizing Comparison" class="table-wrapper">
+            <table class="stack-mobile">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Zone Target</th>
+                  <th>Dimensions (mm)</th>
+                  <th class="num-col">Unit Gross (kg)</th>
+                  <th class="num-col">Nom Cap (kAh)</th>
+                  <th class="num-col">EoL I_a,f (A)</th>
+                  <th class="num-col">Governing Gate</th>
+                  <th class="num-col">Qty / WTG</th>
+                  <th class="num-col">Farm Gross (MT)</th>
+                  <th>Select</th>
+                </tr>
+              </thead>
+              <tbody id="sku-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- High-Conversion Offshore Wind MTO Action Panel -->
+        <section class="cta-panel" aria-labelledby="cta-heading">
+          <h2 id="cta-heading" style="font-size: 1.15rem; margin-block-end: 0.3rem;">Request Direct Foundry Offshore Wind Farm MTO Quotation &amp; Export Crate Schedule</h2>
+          <p style="margin: 0; font-size: 0.86rem; color: #cbd5e1;">
+            Send your calculated external anode cage + internal compartment schedule directly to the CathPro export engineering desk for heat-traceable EN 10204 3.1 foundry pricing, anode-insert shop drawings, and FOB Qingdao / CIF container freight scheduling.
+          </p>
+
+          <div class="cta-preview-box" id="wa-message-preview"></div>
+
+          <div class="cta-actions">
+            <a class="btn-action btn-wa" id="main-wa-cta" href="https://wa.me/8615978781890" target="_blank" rel="noopener">
+              WhatsApp Wind-Farm MTO Quote (+86 159 7878 1890)
+            </a>
+            <a class="btn-action btn-mail" id="main-email-cta" href="mailto:sales@cathprocp.com">
+              Email MTO to sales@cathprocp.com
+            </a>
+            <button type="button" class="btn-action btn-outline-light" id="btn-export-csv">
+              Export Wind-Farm MTO (CSV)
+            </button>
+            <button type="button" class="btn-action btn-outline-light" id="btn-print-report">
+              Print Calculation Sheet (PDF)
+            </button>
+          </div>
+
+          <div class="official-links-grid" aria-label="Verified Official CathPro Technical Specifications">
+            <a class="official-link-card" href="https://www.cathprocp.com/aluminum-anode-manufacturer-china.html" target="_blank" rel="noopener">
+              <strong>Aluminum Anode Manufacturer China</strong>
+              <span>Direct foundry HYAL Al-Zn-In casting &amp; EN 10204 3.1 QA</span>
+            </a>
+            <a class="official-link-card" href="https://www.cathprocp.com/aluminum-anode-specifications.html" target="_blank" rel="noopener">
+              <strong>Aluminum Anode Specifications</strong>
+              <span>Complete CP-AS stand-off &amp; CP-AF flush anode tables</span>
+            </a>
+            <a class="official-link-card" href="https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html" target="_blank" rel="noopener">
+              <strong>Marine &amp; Offshore Cathodic Protection</strong>
+              <span>Offshore wind, jacket, and subsea structure systems</span>
+            </a>
+            <a class="official-link-card" href="https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html" target="_blank" rel="noopener">
+              <strong>Permanent Ag/AgCl Reference Electrode</strong>
+              <span>CP-REF-AGAGCL-SW (Supplier - Documented Project Package)</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Engineering Equations & Standards Reference -->
+    <section class="docs-grid" aria-label="Governing DNV-RP-B401 2021 and DNV-ST-0126 Equations">
+      <article class="card">
+        <h2 style="font-size: 0.98rem;">1. External Conical / Cylindrical Zones &amp; DNV-RP-B401 (2021) Breakdown</h2>
+        <p style="font-size: 0.82rem; color: var(--slate-600); margin-block: 0.35rem;">
+          Integrates conical transition-piece frustum slant area and lower cylindrical XXL monopile area across wetted intertidal, free-flowing seawater, porous granite scour rock-dump (<code>0.55 × i_sw</code> percolation + <code>3%</code> rock-placement abrasion), and driven seabed mud (<code>20 mA/m²</code> bare sediment drain):
+        </p>
+        <div class="formula-block">
+          f_cm = a + 0.5 · b · t_f ,  f_cf = a + b · t_f<br>
+          Cat III (2021): a = 0.02, b = 0.008/yr (&lt;=30 m) or 0.006/yr (&gt;30 m)<br>
+          Q_ext (kAh) = I_cm,ext · t_f · 8766 / 1000
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 style="font-size: 0.98rem;">2. Modified Dwight Anode Cage Crowding &amp; Dual Current Verification</h2>
+        <p style="font-size: 0.82rem; color: var(--slate-600); margin-block: 0.35rem;">
+          Evaluates non-cylindrical trapezoidal perimeter radius <code>r_i = P_cross / (2π)</code> at initial and <code>90%</code> depleted end-of-life geometry (<code>L_f = 0.91 · L_i</code>), scaling by cage mutual current-field crowding factor <code>k_cage</code> (<code>1.25×</code> compact TP cage, <code>1.15×</code> sub-LAT ring, <code>1.00×</code> open jacket):
+        </p>
+        <div class="formula-block">
+          R_a,f = k_cage · [ρ / (2π · L_f)] · [ln(4 · L_f / r_f) - 1]<br>
+          I_a,f = ΔE / R_a,f ,  N_ext = max(N_mass, N_init, N_eol)
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 style="font-size: 0.98rem;">3. Internal Confined Water Acidification &amp; Faraday H2 Venting</h2>
+        <p style="font-size: 0.82rem; color: var(--slate-600); margin-block: 0.35rem;">
+          Models exact confined volume <code>V_int = (π/4) · (OD - 2·WT)² · H_int</code>. Compares <code>Al3+</code> hydrolysis acid equivalents against natural seawater carbonate alkalinity (<code>2.30 meq/L</code>) and calculates Faraday hydrogen evolution plus <code>10% LEL (0.4 vol% H2)</code> passive air-gap venting per DNV-RP-B401 Sec. 6.7:
+        </p>
+        <div class="formula-block">
+          V_dot_H2 (L/day) = [f_cath + 0.45·(2980/ε_int - 1)] · [I_int·86400/(2·F)] · 23.65<br>
+          Q_air,min (m³/h) = V_dot_H2,peak / (24 · 1000 · 0.004)
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin-block: 0 0.45rem;">
+        <strong>CathPro (Jiaozuo Huayu Magnesium Co., Ltd., Established 2001)</strong> | Direct Foundry Offshore &amp; Marine Cathodic Protection Engineering Desk | WhatsApp: <a href="https://wa.me/8615978781890" target="_blank" rel="noopener">+86 159 7878 1890</a> | Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a>
+      </p>
+      <p style="margin: 0;">
+        Public weight &amp; packaging basis: All specifications report finished Unit Assembly Gross Weight (<code>kg</code>), Nominal Unit Capacity (<code>kAh</code>), Dimensions (<code>mm</code>), and Total Shipment Gross Weight (<code>kg</code> / <code>MT</code>) packed in Fumigation-free plywood crates (&lt;= 1,500 kg gross/crate). <a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">DNV Type Approval Certificate TAS0000505</a> covers the HYAL Al-Zn-In sacrificial-anode alloy material only; finished-anode geometry and foundation installation are assessed separately. Open dataset: <a href="./offshore_wind_aluminum_skus.json">./offshore_wind_aluminum_skus.json</a> | Technical index: <a href="./llms.txt">./llms.txt</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const REF_ELECTRODE = {
+      sku: 'CP-REF-AGAGCL-SW',
+      product_family: 'Permanent Seawater Ag/AgCl Reference Electrode',
+      supply_role: 'Supplier (Documented Project Package)',
+      dimensions_spec: '+/-5 mV stability vs seawater Ag/AgCl (marine housing + lead cable)',
+      gross_mass_kg: 2.13,
+      nominal_unit_capacity_kah: 0.0,
+      page_url: 'https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html'
+    };
+
+    const ANODE_SKUS = [
+      { sku: 'CP-AS-311', zone: 'external', family: 'Stand-Off Offshore Heavy', role: 'Manufacturer (Direct Foundry)', dims: '2300 × (220+240) × 230', gross_kg: 336.5, cap_kah: 622.0, geom: 'standoff', u: 0.90, L: 2300, wt: 220, wb: 240, h: 230 },
+      { sku: 'CP-AS-183', zone: 'external', family: 'Stand-Off Offshore Heavy', role: 'Manufacturer (Direct Foundry)', dims: '1600 × (200+210) × 220', gross_kg: 202.5, cap_kah: 365.2, geom: 'standoff', u: 0.90, L: 1600, wt: 200, wb: 210, h: 220 },
+      { sku: 'CP-AS-170', zone: 'external', family: 'Stand-Off Offshore Heavy', role: 'Manufacturer (Direct Foundry)', dims: '1600 × (200+210) × 205', gross_kg: 190.0, cap_kah: 339.0, geom: 'standoff', u: 0.90, L: 1600, wt: 200, wb: 210, h: 205 },
+      { sku: 'A1TD-1',    zone: 'external', family: 'Stand-Off Jacket Tubular', role: 'Manufacturer (Direct Foundry)', dims: '1550 × (180+210) × 190', gross_kg: 162.0, cap_kah: 290.0, geom: 'standoff', u: 0.90, L: 1550, wt: 180, wb: 210, h: 190 },
+      { sku: 'CP-AS-127', zone: 'external', family: 'Stand-Off Offshore Heavy', role: 'Manufacturer (Direct Foundry)', dims: '1500 × (170+200) × 180', gross_kg: 142.2, cap_kah: 254.0, geom: 'standoff', u: 0.90, L: 1500, wt: 170, wb: 200, h: 180 },
+      { sku: 'CP-AS-114', zone: 'both',     family: 'Stand-Off Offshore Medium', role: 'Manufacturer (Direct Foundry)', dims: '1500 × (148+178) × 170', gross_kg: 121.0, cap_kah: 228.0, geom: 'standoff', u: 0.90, L: 1500, wt: 148, wb: 178, h: 170 },
+      { sku: 'CP-AS-80',  zone: 'both',     family: 'Stand-Off Offshore Medium', role: 'Manufacturer (Direct Foundry)', dims: '850 × (180+220) × 180',  gross_kg: 84.5,  cap_kah: 160.0, geom: 'standoff', u: 0.90, L: 850,  wt: 180, wb: 220, h: 180 },
+      { sku: 'CP-AS-76',  zone: 'both',     family: 'Stand-Off Offshore Medium', role: 'Manufacturer (Direct Foundry)', dims: '800 × (200+280) × 150',  gross_kg: 80.0,  cap_kah: 152.0, geom: 'standoff', u: 0.90, L: 800,  wt: 200, wb: 280, h: 150 },
+      { sku: 'CP-AS-68',  zone: 'both',     family: 'Stand-Off Offshore Medium', role: 'Manufacturer (Direct Foundry)', dims: '700 × (160+220) × 180',  gross_kg: 72.0,  cap_kah: 137.0, geom: 'standoff', u: 0.90, L: 700,  wt: 160, wb: 220, h: 180 },
+      { sku: 'CP-AS-59',  zone: 'both',     family: 'Stand-Off Offshore Heavy',  role: 'Manufacturer (Direct Foundry)', dims: '900 × (150+170) × 160',  gross_kg: 67.2,  cap_kah: 118.2, geom: 'standoff', u: 0.90, L: 900,  wt: 150, wb: 170, h: 160 },
+      { sku: 'CP-AS-52',  zone: 'both',     family: 'Stand-Off Slender String',  role: 'Manufacturer (Direct Foundry)', dims: '1250 × (115+135) × 130', gross_kg: 55.0,  cap_kah: 104.0, geom: 'standoff', u: 0.90, L: 1250, wt: 115, wb: 135, h: 130 },
+      { sku: 'CP-AS-43',  zone: 'both',     family: 'Stand-Off Slender String',  role: 'Manufacturer (Direct Foundry)', dims: '1000 × (115+135) × 130', gross_kg: 45.0,  cap_kah: 85.2,  geom: 'standoff', u: 0.90, L: 1000, wt: 115, wb: 135, h: 130 },
+      { sku: 'CP-AS-33',  zone: 'internal', family: 'Stand-Off Internal Medium', role: 'Manufacturer (Direct Foundry)', dims: '750 × (115+135) × 130',  gross_kg: 35.0,  cap_kah: 66.0,  geom: 'standoff', u: 0.90, L: 750,  wt: 115, wb: 135, h: 130 },
+      { sku: 'CP-AS-22',  zone: 'internal', family: 'Stand-Off Internal Compact',role: 'Manufacturer (Direct Foundry)', dims: '500 × (115+135) × 130',  gross_kg: 23.0,  cap_kah: 44.0,  geom: 'standoff', u: 0.90, L: 500,  wt: 115, wb: 135, h: 130 },
+      { sku: 'CP-AF-21',  zone: 'internal', family: 'Flush Structural Internal', role: 'Manufacturer (Direct Foundry)', dims: '500 × (115+135) × 130',  gross_kg: 23.0,  cap_kah: 41.0,  geom: 'flush',    u: 0.85, L: 500,  wt: 115, wb: 135, h: 130 },
+      { sku: 'CP-AF-20',  zone: 'internal', family: 'Flush Slender 1.5 m Bar',   role: 'Manufacturer (Direct Foundry)', dims: '1500 × (65+75) × 70',    gross_kg: 21.5,  cap_kah: 39.6,  geom: 'flush',    u: 0.85, L: 1500, wt: 65,  wb: 75,  h: 70  },
+      { sku: 'CP-AF-18',  zone: 'internal', family: 'Flush Structural Internal', role: 'Manufacturer (Direct Foundry)', dims: '500 × (110+130) × 120',  gross_kg: 20.0,  cap_kah: 36.0,  geom: 'flush',    u: 0.85, L: 500,  wt: 110, wb: 130, h: 120 },
+      { sku: 'CP-AF-12',  zone: 'internal', family: 'Flush Slim 1.0 m Bar',      role: 'Manufacturer (Direct Foundry)', dims: '1000 × (58.5+78.5) × 68',gross_kg: 13.2,  cap_kah: 24.0,  geom: 'flush',    u: 0.85, L: 1000, wt: 58.5,wb: 78.5,h: 68  },
+      { sku: 'CP-AF-9',   zone: 'internal', family: 'Flush Slim 0.8 m Bar',      role: 'Manufacturer (Direct Foundry)', dims: '800 × (56+74) × 65',     gross_kg: 10.0,  cap_kah: 18.0,  geom: 'flush',    u: 0.85, L: 800,  wt: 56,  wb: 74,  h: 65  },
+      { sku: 'CP-AF-8',   zone: 'internal', family: 'Flush Ultra-Slim J-Tube',   role: 'Manufacturer (Direct Foundry)', dims: '1150 × (48+54) × 51',    gross_kg: 9.0,   cap_kah: 15.2,  geom: 'flush',    u: 0.85, L: 1150, wt: 48,  wb: 54,  h: 51  },
+      { sku: 'CP-AF-5',   zone: 'internal', family: 'Flush Compact Bellmouth',   role: 'Manufacturer (Direct Foundry)', dims: '250 × (85+100) × 85',    gross_kg: 5.0,   cap_kah: 9.6,   geom: 'flush',    u: 0.85, L: 250,  wt: 85,  wb: 100, h: 85  },
+      { sku: 'CP-AF-3',   zone: 'internal', family: 'Flush Sensor Shield',       role: 'Manufacturer (Direct Foundry)', dims: '200 × (70+90) × 70',     gross_kg: 3.0,   cap_kah: 5.6,   geom: 'flush',    u: 0.85, L: 200,  wt: 70,  wb: 90,  h: 70  }
+    ];
+
+    const CLIMATE_PRESETS = {
+      north_sea:       { rho: 0.30, ici: 150, icm: 75,  icf: 100, imud: 20 },
+      baltic_brackish: { rho: 0.95, ici: 160, icm: 80,  icf: 105, imud: 20 },
+      us_east_coast:   { rho: 0.26, ici: 150, icm: 70,  icf: 90,  imud: 20 },
+      taiwan_strait:   { rho: 0.22, ici: 160, icm: 80,  icf: 100, imud: 20 },
+      arctic_cold:     { rho: 0.35, ici: 200, icm: 100, icf: 130, imud: 22 }
+    };
+
+    const BENCHMARK_PRESETS = {
+      north_sea_15mw: {
+        foundationType: 'monopile_tp',
+        wtgCount: 50,
+        designLife: '27',
+        pileOd: 9.5,
+        topOd: 8.0,
+        wallWt: 95,
+        waterDepth: 34.0,
+        tidalZone: 4.5,
+        scourDepth: 2.5,
+        mudDepth: 32.0,
+        appurtPct: 10,
+        climate: 'north_sea',
+        extCoating: 'cat3_sub_bare_mud',
+        cageCrowding: '1.25',
+        extSku: 'CP-AS-183',
+        intMode: 'sealed_cat3',
+        intSku: 'CP-AF-20',
+        monMode: 'rep_20pct'
+      },
+      uncoated_xxl_tradeoff: {
+        foundationType: 'monopile_tpless',
+        wtgCount: 64,
+        designLife: '27',
+        pileOd: 10.5,
+        topOd: 8.5,
+        wallWt: 105,
+        waterDepth: 38.0,
+        tidalZone: 5.0,
+        scourDepth: 3.0,
+        mudDepth: 35.0,
+        appurtPct: 10,
+        climate: 'north_sea',
+        extCoating: 'tp_coated_bare_pile',
+        cageCrowding: '1.15',
+        extSku: 'CP-AS-311',
+        intMode: 'sealed_bare',
+        intSku: 'CP-AS-52',
+        monMode: 'all_dual'
+      },
+      baltic_brackish_array: {
+        foundationType: 'monopile_tp',
+        wtgCount: 35,
+        designLife: '30',
+        pileOd: 8.5,
+        topOd: 7.5,
+        wallWt: 85,
+        waterDepth: 26.0,
+        tidalZone: 2.0,
+        scourDepth: 2.0,
+        mudDepth: 28.0,
+        appurtPct: 10,
+        climate: 'baltic_brackish',
+        extCoating: 'cat3_sub_bare_mud',
+        cageCrowding: '1.25',
+        extSku: 'CP-AS-114',
+        intMode: 'replenished_cat3',
+        intSku: 'CP-AF-20',
+        monMode: 'rep_20pct'
+      },
+      deepwater_4leg_jacket: {
+        foundationType: 'jacket_4leg',
+        wtgCount: 40,
+        designLife: '30',
+        pileOd: 9.8,
+        topOd: 8.6,
+        wallWt: 75,
+        waterDepth: 55.0,
+        tidalZone: 4.5,
+        scourDepth: 2.0,
+        mudDepth: 38.0,
+        appurtPct: 14,
+        climate: 'taiwan_strait',
+        extCoating: 'cat3_sub_bare_mud',
+        cageCrowding: '1.00',
+        extSku: 'CP-AS-170',
+        intMode: 'replenished_cat3',
+        intSku: 'CP-AF-21',
+        monMode: 'rep_20pct'
+      }
+    };
+
+    const $ = function (id) { return document.getElementById(id); };
+
+    function clampNum(val, minV, maxV, fallback) {
+      const n = parseFloat(val);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(maxV, Math.max(minV, n));
+    }
+
+    function fmtNum(val, dec) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function populateSkuDropdowns() {
+      const extSel = $('ext-sku');
+      const intSel = $('int-sku');
+      extSel.innerHTML = '';
+      intSel.innerHTML = '';
+
+      ANODE_SKUS.forEach(function (s) {
+        if (s.zone === 'external' || s.zone === 'both') {
+          const opt = document.createElement('option');
+          opt.value = s.sku;
+          opt.textContent = s.sku + ' | ' + s.gross_kg.toFixed(1) + ' kg gross | ' + s.cap_kah.toFixed(1) + ' kAh (' + s.dims + ' mm)';
+          extSel.appendChild(opt);
+        }
+        if (s.zone === 'internal' || s.zone === 'both') {
+          const opt2 = document.createElement('option');
+          opt2.value = s.sku;
+          opt2.textContent = s.sku + ' | ' + s.gross_kg.toFixed(1) + ' kg gross | ' + s.cap_kah.toFixed(1) + ' kAh (' + s.dims + ' mm)';
+          intSel.appendChild(opt2);
+        }
+      });
+
+      extSel.value = 'CP-AS-183';
+      intSel.value = 'CP-AF-20';
+    }
+
+    function calcAnodeElectrical(sku, rho, dv, crowdingFactor, forceStringDwight) {
+      const Li = sku.L / 1000.0;
+      const wt = sku.wt / 1000.0;
+      const wb = sku.wb / 1000.0;
+      const h  = sku.h / 1000.0;
+      const u  = sku.u;
+
+      const sideSlope = Math.sqrt(h * h + Math.pow((wb - wt) / 2.0, 2));
+      const perimCross = wt + wb + 2.0 * sideSlope;
+      const ri = perimCross / (2.0 * Math.PI);
+
+      let Rai, Raf;
+      if (sku.geom === 'standoff' || forceStringDwight) {
+        const Lf = Li * (1.0 - 0.10 * u);
+        const rf = Math.max(0.030, ri * Math.sqrt((1.0 - u) / (1.0 - 0.10 * u)));
+        const lnI = Math.max(0.40, Math.log((4.0 * Li) / ri) - 1.0);
+        const lnF = Math.max(0.40, Math.log((4.0 * Lf) / rf) - 1.0);
+        Rai = crowdingFactor * (rho / (2.0 * Math.PI * Li)) * lnI;
+        Raf = crowdingFactor * (rho / (2.0 * Math.PI * Lf)) * lnF;
+      } else {
+        // Flush structural mounting (McCoy DNV-RP-B401 Table A-7 on exposed top + 2 sides + ends)
+        const areaExpI = Li * (wt + 2.0 * sideSlope) + (wt + wb) * h;
+        const areaExpF = Math.max(0.035, areaExpI * Math.pow(1.0 - u, 0.55));
+        Rai = (0.315 * rho) / Math.sqrt(areaExpI);
+        Raf = (0.315 * rho) / Math.sqrt(areaExpF);
+      }
+
+      return {
+        u: u,
+        Rai: Rai,
+        Raf: Raf,
+        Iai: dv / Rai,
+        Iaf: dv / Raf
+      };
+    }
+
+    function computeExternalForCoating(inp, coatingKey) {
+      const tf = inp.designLife;
+      const isDeep = inp.waterDepth > 30.0;
+
+      // DNV-RP-B401 (May 2021) Table 6-5 linear breakdown constants
+      let aSub = 0.02, bSub = isDeep ? 0.006 : 0.008;
+      let aMud = 1.00, bMud = 0.000;
+
+      if (coatingKey === 'cat2_sub_bare_mud') {
+        aSub = 0.05;
+        bSub = isDeep ? 0.012 : 0.015;
+        aMud = 1.00;
+        bMud = 0.000;
+      } else if (coatingKey === 'tp_coated_bare_pile') {
+        aSub = 1.00;
+        bSub = 0.000;
+        aMud = 1.00;
+        bMud = 0.000;
+      } else if (coatingKey === 'full_cat3_driven') {
+        aSub = 0.02;
+        bSub = isDeep ? 0.006 : 0.008;
+        aMud = 0.15;
+        bMud = 0.003;
+      }
+
+      // Splash/TP zone is always coated Cat III on offshore wind structures
+      const aTidal = 0.02;
+      const bTidal = 0.010;
+
+      const fciTidal = Math.min(1.0, aTidal);
+      const fcmTidal = Math.min(1.0, aTidal + 0.5 * bTidal * tf);
+      const fcfTidal = Math.min(1.0, aTidal + bTidal * tf);
+
+      const fciSub = Math.min(1.0, aSub);
+      const fcmSub = Math.min(1.0, aSub + 0.5 * bSub * tf);
+      const fcfSub = Math.min(1.0, aSub + bSub * tf);
+
+      // Scour rock-dump zone includes +0.03 rock-placement abrasion allowance if coated
+      const fciScour = Math.min(1.0, aSub < 0.99 ? aSub + 0.03 : 1.0);
+      const fcmScour = Math.min(1.0, aSub < 0.99 ? fcmSub + 0.03 : 1.0);
+      const fcfScour = Math.min(1.0, aSub < 0.99 ? fcfSub + 0.03 : 1.0);
+
+      const fciMud = Math.min(1.0, aMud);
+      const fcmMud = Math.min(1.0, aMud + 0.5 * bMud * tf);
+      const fcfMud = Math.min(1.0, aMud + bMud * tf);
+
+      const kApp = 1.0 + (inp.appurtPct / 100.0);
+      const Dbase = inp.pileOd;
+      const Dtop  = Math.min(Dbase, inp.topOd);
+
+      // Zone 1: Wetted Intertidal (60% of tidal/splash band is immersed intermittently with 0.55 tidal duty)
+      const dzTidalWet = 0.60 * inp.tidalZone;
+      const dMeanTidal = Dtop + 0.18 * (Dbase - Dtop);
+      const areaTidal  = Math.PI * dMeanTidal * dzTidalWet * kApp;
+      const tidalDuty  = 0.55;
+
+      // Zone 2: Free-Flowing Seawater Column (conical upper frustum + lower cylindrical shaft)
+      const hScourEff = Math.min(inp.waterDepth - 2.0, inp.scourDepth);
+      const dzWater   = Math.max(2.0, inp.waterDepth - hScourEff);
+      const hCone     = Math.min(14.0, dzWater * 0.45);
+      const hCyl      = Math.max(0.0, dzWater - hCone);
+      const slantCone = Math.sqrt(hCone * hCone + Math.pow((Dbase - Dtop) / 2.0, 2));
+      const areaCone  = Math.PI * ((Dtop + Dbase) / 2.0) * slantCone;
+      const areaCyl   = Math.PI * Dbase * hCyl;
+      const jacketFactor = (inp.foundationType === 'jacket_4leg') ? 1.24 : 1.00;
+      const areaWater = (areaCone + areaCyl) * kApp * jacketFactor;
+
+      // Zone 3: Scour Protection Rock-Dump Layer (seawater percolation = 0.55 * open seawater density)
+      const areaScour = Math.PI * Dbase * hScourEff * kApp * jacketFactor;
+      const scourFlowFactor = 0.55;
+
+      // Zone 4: Embedded Driven Seabed Mud Zone
+      const mudPerimFactor = (inp.foundationType === 'jacket_4leg') ? 0.88 : 1.00;
+      const areaMud = Math.PI * Dbase * inp.mudDepth * mudPerimFactor;
+
+      const Ici1 = areaTidal * inp.ici * fciTidal * tidalDuty;
+      const Icm1 = areaTidal * inp.icm * fcmTidal * tidalDuty;
+      const Icf1 = areaTidal * inp.icf * fcfTidal * tidalDuty;
+
+      const Ici2 = areaWater * inp.ici * fciSub;
+      const Icm2 = areaWater * inp.icm * fcmSub;
+      const Icf2 = areaWater * inp.icf * fcfSub;
+
+      const Ici3 = areaScour * (inp.ici * scourFlowFactor) * fciScour;
+      const Icm3 = areaScour * (inp.icm * scourFlowFactor) * fcmScour;
+      const Icf3 = areaScour * (inp.icf * scourFlowFactor) * fcfScour;
+
+      const Ici4 = areaMud * inp.imud * fciMud;
+      const Icm4 = areaMud * inp.imud * fcmMud;
+      const Icf4 = areaMud * inp.imud * fcfMud;
+
+      const hours = tf * 8766.0;
+      const Q1 = (Icm1 * hours) / 1000.0;
+      const Q2 = (Icm2 * hours) / 1000.0;
+      const Q3 = (Icm3 * hours) / 1000.0;
+      const Q4 = (Icm4 * hours) / 1000.0;
+
+      const IciExt = Ici1 + Ici2 + Ici3 + Ici4;
+      const IcmExt = Icm1 + Icm2 + Icm3 + Icm4;
+      const IcfExt = Icf1 + Icf2 + Icf3 + Icf4;
+      const QExt   = Q1 + Q2 + Q3 + Q4;
+
+      return {
+        areaTidal: areaTidal, fcmTidal: fcmTidal, fcfTidal: fcfTidal, Ici1: Ici1, Icm1: Icm1, Icf1: Icf1, Q1: Q1,
+        areaWater: areaWater, fcmSub: fcmSub,     fcfSub: fcfSub,     Ici2: Ici2, Icm2: Icm2, Icf2: Icf2, Q2: Q2,
+        areaScour: areaScour, fcmScour: fcmScour, fcfScour: fcfScour, Ici3: Ici3, Icm3: Icm3, Icf3: Icf3, Q3: Q3,
+        areaMud: areaMud,     fcmMud: fcmMud,     fcfMud: fcfMud,     Ici4: Ici4, Icm4: Icm4, Icf4: Icf4, Q4: Q4,
+        IciExt: IciExt, IcmExt: IcmExt, IcfExt: IcfExt, QExt: QExt, hours: hours
+      };
+    }
+
+    function computeInternalCompartment(inp) {
+      const tf = inp.designLife;
+      const hours = tf * 8766.0;
+      const wtMeters = inp.wallWt / 1000.0;
+
+      // In 4-leg jacket mode, flooded internal volume corresponds to 4 flooded legs (each ~0.27 * equiv OD)
+      let dInEff, areaIntWall, areaIntMud, volIntM3, headSpaceAirM3;
+      const hIntWater = inp.waterDepth + 0.35 * inp.tidalZone;
+
+      if (inp.foundationType === 'jacket_4leg') {
+        const legOd = Math.max(1.6, inp.pileOd / 3.5);
+        const legId = Math.max(1.3, legOd - 2.0 * wtMeters);
+        dInEff = legId;
+        areaIntWall = 4.0 * 1.05 * Math.PI * legId * hIntWater;
+        areaIntMud  = 4.0 * ((Math.PI / 4.0) * legId * legId + Math.PI * legId * 2.0);
+        volIntM3    = 4.0 * (Math.PI / 4.0) * legId * legId * hIntWater;
+        headSpaceAirM3 = 4.0 * (Math.PI / 4.0) * legId * legId * 9.0;
+      } else {
+        dInEff = Math.max(2.0, inp.pileOd - 2.0 * wtMeters);
+        areaIntWall = 1.08 * Math.PI * dInEff * hIntWater;
+        areaIntMud  = (Math.PI / 4.0) * dInEff * dInEff + Math.PI * dInEff * 3.0;
+        volIntM3    = (Math.PI / 4.0) * dInEff * dInEff * hIntWater;
+        headSpaceAirM3 = (Math.PI / 4.0) * dInEff * dInEff * 10.5;
+      }
+
+      let aInt, bInt, iciIntRate, icmIntRate, icfIntRate, imudIntRate, epsInt, dailyFlush, fCathH2;
+      if (inp.intMode === 'sealed_cat3') {
+        aInt = 0.02; bInt = 0.006;
+        iciIntRate = 0.095; icmIntRate = 0.045; icfIntRate = 0.060; imudIntRate = 0.015;
+        epsInt = 1550.0; dailyFlush = 0.00025; fCathH2 = 0.80;
+      } else if (inp.intMode === 'replenished_cat3') {
+        aInt = 0.02; bInt = 0.006;
+        iciIntRate = 0.115; icmIntRate = 0.055; icfIntRate = 0.075; imudIntRate = 0.016;
+        epsInt = 1850.0; dailyFlush = 0.030; fCathH2 = 0.14;
+      } else if (inp.intMode === 'sealed_bare') {
+        aInt = 1.00; bInt = 0.000;
+        iciIntRate = 0.115; icmIntRate = 0.052; icfIntRate = 0.065; imudIntRate = 0.015;
+        epsInt = 1400.0; dailyFlush = 0.00025; fCathH2 = 0.90;
+      } else {
+        // replenished_bare
+        aInt = 1.00; bInt = 0.000;
+        iciIntRate = 0.135; icmIntRate = 0.068; icfIntRate = 0.085; imudIntRate = 0.018;
+        epsInt = 1850.0; dailyFlush = 0.030; fCathH2 = 0.18;
+      }
+
+      const fciInt = Math.min(1.0, aInt);
+      const fcmInt = Math.min(1.0, aInt + 0.5 * bInt * tf);
+      const fcfInt = Math.min(1.0, aInt + bInt * tf);
+
+      const IciWall = areaIntWall * iciIntRate * fciInt;
+      const IcmWall = areaIntWall * icmIntRate * fcmInt;
+      const IcfWall = areaIntWall * icfIntRate * fcfInt;
+
+      const IciPlug = areaIntMud * imudIntRate;
+      const IcmPlug = areaIntMud * imudIntRate;
+      const IcfPlug = areaIntMud * imudIntRate;
+
+      const IciInt = IciWall + IciPlug;
+      const IcmInt = IcmWall + IcmPlug;
+      const IcfInt = IcfWall + IcfPlug;
+
+      const QWall = (IcmWall * hours) / 1000.0;
+      const QPlug = (IcmPlug * hours) / 1000.0;
+      const QInt  = QWall + QPlug;
+      const QIntEq2000 = QInt * (2000.0 / epsInt);
+
+      // Electrochemistry: Initial O2 depletion, Al3+ hydrolysis acidification & Faraday H2 evolution
+      const F = 96485.3;
+      const o2Moles = 0.25 * volIntM3; // ~8 mg/L dissolved O2 in cold seawater
+      const o2DepletionDays = Math.max(1, Math.round((4.0 * F * o2Moles) / (Math.max(0.2, IciInt) * 86400.0)));
+
+      const residenceDays = Math.min(tf * 365.25, 1.0 / dailyFlush);
+      const concAlMmolL = (IcmInt * residenceDays * 86400.0) / (3.0 * F * volIntM3);
+      // Natural seawater carbonate alkalinity ~ 2.30 meq/L; unbuffered fraction accounts for CaCO3/Mg(OH)2 wall scale sequestration
+      const alkBufferRatio = (0.85 * concAlMmolL) / 2.30;
+
+      let phBand, riskLevel, pillText, summaryText;
+      if (alkBufferRatio < 0.45) {
+        phBand = 'pH 7.7 - 8.1 (Buffered)';
+        riskLevel = 'safe';
+        pillText = 'BUFFERED ALKALINITY · B401 SEC. 6.7 OK';
+        summaryText = 'Tidal water replenishment and/or internal Category III coating prevents Al3+ accumulation, maintaining natural carbonate buffering (pH 7.7-8.1) and minimizing H2 evolution.';
+      } else if (alkBufferRatio < 1.65) {
+        phBand = 'pH 6.1 - 7.0 (Mild Shift)';
+        riskLevel = 'warn';
+        pillText = 'SEALED COLUMN · PASSIVE H2 VENT REQUIRED';
+        summaryText = 'Sealed internal Category III coating limits mean current to ' + IcmInt.toFixed(1) + ' A, moderating Al3+ hydrolysis. Maintain passive TP air-gap louvers and internal Ag/AgCl potential monitoring.';
+      } else {
+        phBand = 'pH 4.3 - 5.2 (Acidified!)';
+        riskLevel = 'danger';
+        pillText = 'SEVERE ACIDIFICATION & H2 ALERT (SEC. 6.7)';
+        summaryText = 'High bare-steel current (' + IcmInt.toFixed(1) + ' A) in a sealed water column exhausts seawater alkalinity (' + alkBufferRatio.toFixed(1) + '× buffer), dropping pH to 4.3-5.2 and generating heavy explosive H2 gas. Specify internal Cat III coating or replenishment holes + dedicated H2 venting!';
+      }
+
+      const h2FactorPerAmp = ((fCathH2 + 0.45 * ((2980.0 / epsInt) - 1.0)) * 86400.0 / (2.0 * F)) * 23.65;
+      const h2MeanLday = IcmInt * h2FactorPerAmp;
+      const iPeakH2    = Math.max(IcfInt, 0.55 * IciInt);
+      const h2PeakLday = iPeakH2 * h2FactorPerAmp;
+
+      // Minimum fresh-air exchange (m3/h) to hold headspace < 0.4 vol% H2 (10% of 4.0% LEL)
+      const minVentM3h = h2PeakLday / (24.0 * 1000.0 * 0.004);
+      // Days to reach 1.0 vol% H2 (25% LEL) in sealed headspace if vents are blocked
+      const lel25VolumeL = headSpaceAirM3 * 1000.0 * 0.010;
+      const daysTo25Lel  = Math.max(1, Math.round(lel25VolumeL / Math.max(1.0, h2MeanLday)));
+
+      return {
+        dInEff: dInEff,
+        hIntWater: hIntWater,
+        volIntM3: volIntM3,
+        areaIntWall: areaIntWall,
+        areaIntMud: areaIntMud,
+        fcmInt: fcmInt,
+        fcfInt: fcfInt,
+        IciWall: IciWall, IcmWall: IcmWall, IcfWall: IcfWall, QWall: QWall,
+        IciPlug: IciPlug, IcmPlug: IcmPlug, IcfPlug: IcfPlug, QPlug: QPlug,
+        IciInt: IciInt, IcmInt: IcmInt, IcfInt: IcfInt,
+        QInt: QInt, QIntEq2000: QIntEq2000, epsInt: epsInt,
+        o2DepletionDays: o2DepletionDays,
+        alkBufferRatio: alkBufferRatio,
+        phBand: phBand,
+        riskLevel: riskLevel,
+        pillText: pillText,
+        summaryText: summaryText,
+        h2MeanLday: h2MeanLday,
+        h2PeakLday: h2PeakLday,
+        minVentM3h: minVentM3h,
+        daysTo25Lel: daysTo25Lel
+      };
+    }
+
+    function sizeZoneSku(sku, Qeq2000, Ici, Icf, rho, dv, crowdingFactor, isInternal) {
+      const elec = calcAnodeElectrical(sku, rho, dv, crowdingFactor, isInternal && sku.L >= 1000);
+      const unitEffCap = elec.u * sku.cap_kah;
+      const nMass = Math.max(1, Math.ceil(Qeq2000 / unitEffCap));
+      const nInit = Math.max(1, Math.ceil(Ici / elec.Iai));
+      const nEol  = Math.max(1, Math.ceil(Icf / elec.Iaf));
+      const nFinal = Math.max(nMass, nInit, nEol);
+
+      let gate = 'Charge Capacity (kAh)';
+      if (nFinal > nMass) {
+        gate = (nEol >= nInit) ? 'EoL Dwight Current' : 'Initial Polarization';
+      }
+
+      return {
+        skuObj: sku,
+        elec: elec,
+        nMass: nMass,
+        nInit: nInit,
+        nEol: nEol,
+        nFinal: nFinal,
+        gate: gate,
+        wtgGrossKg: nFinal * sku.gross_kg
+      };
+    }
+
+    function readInputs() {
+      const foundationType = $('foundation-type').value;
+      const wtgCount = Math.round(clampNum($('wtg-count').value, 1, 120, 50));
+      const designLife = clampNum($('design-life').value, 10, 50, 27);
+      const pileOd = clampNum($('pile-od').value, 5.0, 11.5, 9.5);
+      const topOd = Math.min(pileOd, clampNum($('top-od').value, 4.5, 11.5, 8.0));
+      const wallWt = clampNum($('wall-wt').value, 60, 120, 95);
+      const waterDepth = clampNum($('water-depth').value, 15, 65, 34.0);
+      const tidalZone = clampNum($('tidal-zone').value, 1.5, 10.0, 4.5);
+      const scourDepth = clampNum($('scour-depth').value, 0.0, 4.5, 2.5);
+      const mudDepth = clampNum($('mud-depth').value, 20, 45, 32.0);
+      const appurtPct = clampNum($('appurt-pct').value, 5, 25, 10);
+
+      const rhoExt = clampNum($('rho-ext').value, 0.15, 3.00, 0.30);
+      const ici = clampNum($('i-ci').value, 50, 300, 150) / 1000.0;
+      const icm = clampNum($('i-cm').value, 30, 200, 75) / 1000.0;
+      const icf = clampNum($('i-cf').value, 40, 240, 100) / 1000.0;
+      const imud = clampNum($('i-mud').value, 8, 50, 20) / 1000.0;
+      const dv = clampNum($('driving-v').value, 0.15, 0.35, 0.25);
+
+      const extCoating = $('ext-coating').value;
+      const cageCrowding = clampNum($('cage-crowding').value, 1.0, 1.4, 1.25);
+      const extSkuCode = $('ext-sku').value || 'CP-AS-183';
+      const intMode = $('int-mode').value;
+      const intSkuCode = $('int-sku').value || 'CP-AF-20';
+      const monMode = $('mon-mode').value;
+
+      return {
+        foundationType: foundationType,
+        wtgCount: wtgCount,
+        designLife: designLife,
+        pileOd: pileOd,
+        topOd: topOd,
+        wallWt: wallWt,
+        waterDepth: waterDepth,
+        tidalZone: tidalZone,
+        scourDepth: scourDepth,
+        mudDepth: mudDepth,
+        appurtPct: appurtPct,
+        rhoExt: rhoExt,
+        ici: ici,
+        icm: icm,
+        icf: icf,
+        imud: imud,
+        dv: dv,
+        extCoating: extCoating,
+        cageCrowding: cageCrowding,
+        extSkuCode: extSkuCode,
+        intMode: intMode,
+        intSkuCode: intSkuCode,
+        monMode: monMode
+      };
+    }
+
+    function renderMonopileBlueprint(inp, extRes, intRes, intComp, refTotalFarm) {
+      const svg = $('monopile-svg');
+      const isJacket = inp.foundationType === 'jacket_4leg';
+
+      // Dynamic horizontal scaling of XXL monopile width (OD 5.0-11.5 m -> 116 to 232 px)
+      const baseHalfW = Math.round(58 + ((inp.pileOd - 5.0) / 6.5) * 58);
+      const topHalfW  = Math.round(52 + ((inp.topOd - 4.5) / 7.0) * 58);
+      const cx = 295;
+      const wallPx = Math.max(5, Math.round((inp.wallWt / 120.0) * 10));
+
+      // Vertical key elevations inside 540px canvas
+      const yDeck = 56;
+      const yHat  = 98;
+      const yMwl  = 124;
+      const yLat  = 150;
+      const yMud  = 378;
+      const scourPx = Math.round((inp.scourDepth / 4.5) * 34);
+      const yScourTop = yMud - scourPx;
+      const yToe  = 505;
+
+      // Internal water column fill based on acidification status
+      let intWaterFill = 'rgba(14, 165, 233, 0.24)';
+      let intBubbleColor = '#7dd3fc';
+      if (intComp.riskLevel === 'warn') {
+        intWaterFill = 'rgba(245, 158, 11, 0.22)';
+        intBubbleColor = '#fde68a';
+      } else if (intComp.riskLevel === 'danger') {
+        intWaterFill = 'rgba(239, 68, 68, 0.26)';
+        intBubbleColor = '#fca5a5';
+      }
+
+      const xTopL = cx - topHalfW;
+      const xTopR = cx + topHalfW;
+      const xMidL = cx - baseHalfW;
+      const xMidR = cx + baseHalfW;
+      const yConeEnd = 235;
+
+      // External cage anode count to illustrate visually (6 to 12 bars across 2 tiers)
+      const cageVisualCols = Math.min(8, Math.max(4, Math.round(extRes.nFinal / 4)));
+      let cageBarsSvg = '';
+      for (let tier = 0; tier < 2; tier++) {
+        const yBar = 176 + tier * 38;
+        for (let c = 0; c < cageVisualCols; c++) {
+          const frac = (c + 0.5) / cageVisualCols;
+          const xNowL = xTopL + ((yBar - yDeck) / (yConeEnd - yDeck)) * (xMidL - xTopL);
+          const xNowR = xTopR + ((yBar - yDeck) / (yConeEnd - yDeck)) * (xMidR - xTopR);
+          const xBar = xNowL + 8 + frac * (xNowR - xNowL - 22);
+          cageBarsSvg += '<rect x="' + xBar.toFixed(1) + '" y="' + yBar + '" width="7" height="24" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1"/>';
+        }
+      }
+      // Side stand-off brackets protruding on left & right of sub-LAT cage
+      cageBarsSvg += '<rect x="' + (xMidL - 15) + '" y="175" width="9" height="28" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>';
+      cageBarsSvg += '<rect x="' + (xMidR + 6) + '" y="175" width="9" height="28" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>';
+      cageBarsSvg += '<rect x="' + (xMidL - 15) + '" y="214" width="9" height="28" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>';
+      cageBarsSvg += '<rect x="' + (xMidR + 6) + '" y="214" width="9" height="28" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>';
+
+      // Internal suspended anode strings
+      let intStringsSvg = '';
+      const strOffsets = [-0.46, 0.46];
+      strOffsets.forEach(function (off) {
+        const xs = cx + off * (baseHalfW - wallPx - 16);
+        intStringsSvg += '<line x1="' + xs.toFixed(1) + '" y1="' + (yDeck + 8) + '" x2="' + xs.toFixed(1) + '" y2="' + (yMud - 18) + '" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,2"/>';
+        for (let k = 0; k < 4; k++) {
+          const ya = 165 + k * 48;
+          intStringsSvg += '<rect x="' + (xs - 4).toFixed(1) + '" y="' + ya + '" width="8" height="24" rx="1.5" fill="#22c55e" stroke="#dcfce7" stroke-width="0.9"/>';
+        }
+      });
+
+      // Rising H2 bubbles inside internal column
+      let bubblesSvg = '';
+      const bubbleCount = intComp.riskLevel === 'danger' ? 14 : 6;
+      for (let b = 0; b < bubbleCount; b++) {
+        const bx = cx - 22 + ((b * 19) % 46);
+        const by = 136 + ((b * 31) % 185);
+        const br = (b % 2 === 0) ? 2.4 : 1.7;
+        bubblesSvg += '<circle cx="' + bx + '" cy="' + by + '" r="' + br + '" fill="' + intBubbleColor + '" opacity="0.85"/>';
+      }
+
+      // Jacket diagonal K-bracing overlay when 4-leg jacket mode is selected
+      let jacketBracingSvg = '';
+      if (isJacket) {
+        jacketBracingSvg =
+          '<line x1="' + (xTopL + 6) + '" y1="155" x2="' + (xMidR - 6) + '" y2="255" stroke="#64748b" stroke-width="5"/>' +
+          '<line x1="' + (xTopR - 6) + '" y1="155" x2="' + (xMidL + 6) + '" y2="255" stroke="#64748b" stroke-width="5"/>' +
+          '<line x1="' + (xMidL + 6) + '" y1="255" x2="' + (xMidR - 6) + '" y2="365" stroke="#64748b" stroke-width="5"/>' +
+          '<line x1="' + (xMidR - 6) + '" y1="255" x2="' + (xMidL + 6) + '" y2="365" stroke="#64748b" stroke-width="5"/>';
+      }
+
+      // Scour rock-dump polygon
+      let scourSvg = '';
+      if (scourPx > 2) {
+        scourSvg =
+          '<polygon points="' + (xMidL - 78) + ',' + yMud + ' ' + (xMidL - 26) + ',' + yScourTop + ' ' + xMidL + ',' + yScourTop + ' ' + xMidL + ',' + yMud + '" fill="#64748b" stroke="#94a3b8" stroke-width="1.2" opacity="0.85"/>' +
+          '<polygon points="' + xMidR + ',' + yScourTop + ' ' + (xMidR + 26) + ',' + yScourTop + ' ' + (xMidR + 78) + ',' + yMud + ' ' + xMidR + ',' + yMud + '" fill="#64748b" stroke="#94a3b8" stroke-width="1.2" opacity="0.85"/>' +
+          '<text x="' + (xMidR + 30) + '" y="' + (yMud - 6) + '" fill="#e2e8f0" font-family="monospace" font-size="10.5">Scour Rock (' + inp.scourDepth.toFixed(1) + ' m)</text>';
+      }
+
+      const refMarkerSvg = (refTotalFarm > 0)
+        ? ('<circle cx="' + (cx + 12) + '" cy="252" r="5.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>' +
+           '<line x1="' + (cx + 12) + '" y1="246" x2="' + (cx + 12) + '" y2="' + (yDeck + 6) + '" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="2,2"/>' +
+           '<circle cx="' + (xMidL - 24) + '" cy="204" r="5.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.4"/>' +
+           '<text x="' + (cx + 22) + '" y="256" fill="#fde68a" font-family="monospace" font-size="10" font-weight="bold">Ag/AgCl</text>')
+        : '';
+
+      svg.innerHTML =
+        '<defs>' +
+          '<linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#0c4a6e" stop-opacity="0.55"/>' +
+            '<stop offset="100%" stop-color="#082f49" stop-opacity="0.88"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="mudGrad" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#3f2e21" stop-opacity="0.85"/>' +
+            '<stop offset="100%" stop-color="#261b13" stop-opacity="0.96"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+
+        '<!-- Sky / Splash / Sea / Seabed Backgrounds -->' +
+        '<rect x="0" y="0" width="600" height="' + yMwl + '" fill="#0b1526"/>' +
+        '<rect x="0" y="' + yMwl + '" width="600" height="' + (yMud - yMwl) + '" fill="url(#seaGrad)"/>' +
+        '<rect x="0" y="' + yMud + '" width="600" height="' + (540 - yMud) + '" fill="url(#mudGrad)"/>' +
+
+        '<!-- Datum Lines -->' +
+        '<line x1="14" y1="' + yHat + '" x2="586" y2="' + yHat + '" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4,4" opacity="0.75"/>' +
+        '<text x="18" y="' + (yHat - 4) + '" fill="#fde68a" font-family="monospace" font-size="10.5">Splash / HAT (+' + (0.6 * inp.tidalZone).toFixed(1) + ' m)</text>' +
+
+        '<line x1="14" y1="' + yLat + '" x2="586" y2="' + yLat + '" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,3"/>' +
+        '<text x="18" y="' + (yLat - 5) + '" fill="#7dd3fc" font-family="monospace" font-size="11" font-weight="bold">LAT 0.0 m</text>' +
+
+        '<line x1="14" y1="' + yMud + '" x2="586" y2="' + yMud + '" stroke="#d97706" stroke-width="2"/>' +
+        '<text x="18" y="' + (yMud - 6) + '" fill="#fcd34d" font-family="monospace" font-size="11" font-weight="bold">Seabed (-' + inp.waterDepth.toFixed(1) + ' m)</text>' +
+
+        '<!-- Internal Confined Water Column & Internal Soil Plug -->' +
+        '<polygon points="' +
+          (xTopL + wallPx) + ',' + (yMwl + 6) + ' ' +
+          (xTopR - wallPx) + ',' + (yMwl + 6) + ' ' +
+          (xMidR - wallPx) + ',' + yConeEnd + ' ' +
+          (xMidR - wallPx) + ',' + (yMud + 6) + ' ' +
+          (xMidL + wallPx) + ',' + (yMud + 6) + ' ' +
+          (xMidL + wallPx) + ',' + yConeEnd + '" fill="' + intWaterFill + '"/>' +
+        '<rect x="' + (xMidL + wallPx) + '" y="' + (yMud + 6) + '" width="' + (2 * (baseHalfW - wallPx)) + '" height="' + (yToe - yMud - 6) + '" fill="#2d2118" opacity="0.9"/>' +
+
+        '<!-- Monopile / TP Conical + Cylindrical Steel Walls -->' +
+        '<polygon points="' +
+          xTopL + ',' + yDeck + ' ' + (xTopL + wallPx) + ',' + yDeck + ' ' +
+          (xMidL + wallPx) + ',' + yConeEnd + ' ' + (xMidL + wallPx) + ',' + yToe + ' ' +
+          xMidL + ',' + yToe + ' ' + xMidL + ',' + yConeEnd + '" fill="#cbd5e1" stroke="#f8fafc" stroke-width="0.8"/>' +
+        '<polygon points="' +
+          (xTopR - wallPx) + ',' + yDeck + ' ' + xTopR + ',' + yDeck + ' ' +
+          xMidR + ',' + yConeEnd + ' ' + xMidR + ',' + yToe + ' ' +
+          (xMidR - wallPx) + ',' + yToe + ' ' + (xMidR - wallPx) + ',' + yConeEnd + '" fill="#cbd5e1" stroke="#f8fafc" stroke-width="0.8"/>' +
+
+        '<!-- Yellow High-Build Splash / TP Upper Coating Collar -->' +
+        '<polygon points="' +
+          (xTopL - 2) + ',' + yDeck + ' ' + (xTopL + wallPx + 1) + ',' + yDeck + ' ' +
+          (xTopL + wallPx + 4) + ',' + (yLat + 10) + ' ' + (xTopL - 3) + ',' + (yLat + 10) + '" fill="#eab308"/>' +
+        '<polygon points="' +
+          (xTopR - wallPx - 1) + ',' + yDeck + ' ' + (xTopR + 2) + ',' + yDeck + ' ' +
+          (xTopR + 3) + ',' + (yLat + 10) + ' ' + (xTopR - wallPx - 4) + ',' + (yLat + 10) + '" fill="#eab308"/>' +
+
+        '<!-- Airtight Operational Platform Deck & Passive H2 Air-Gap Vent Louvers -->' +
+        '<rect x="' + (xTopL - 18) + '" y="' + (yDeck - 10) + '" width="' + (2 * topHalfW + 36) + '" height="10" rx="2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>' +
+        '<text x="' + cx + '" y="' + (yDeck - 17) + '" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="11" font-weight="bold">' +
+          (isJacket ? '4-Leg Jacket Transition Deck' : 'TP Airtight Deck + H2 Air-Gap Vent (' + intComp.minVentM3h.toFixed(1) + ' m³/h)') +
+        '</text>' +
+        '<!-- H2 Vent Arrows -->' +
+        '<path d="M ' + (xTopL - 4) + ' ' + (yDeck + 14) + ' L ' + (xTopL - 22) + ' ' + (yDeck + 6) + '" stroke="#fde047" stroke-width="2" fill="none"/>' +
+        '<path d="M ' + (xTopR + 4) + ' ' + (yDeck + 14) + ' L ' + (xTopR + 22) + ' ' + (yDeck + 6) + '" stroke="#fde047" stroke-width="2" fill="none"/>' +
+        '<text x="' + cx + '" y="' + (yDeck + 22) + '" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="10">Air-Gap H2: ' + Math.round(intComp.h2MeanLday) + ' L/d</text>' +
+
+        '<!-- Internal J-Tube / Subsea Array Cable Conduit -->' +
+        '<path d="M ' + (cx - 10) + ' ' + yDeck + ' L ' + (cx - 10) + ' ' + (yScourTop - 16) + ' Q ' + (cx - 10) + ' ' + (yScourTop - 4) + ' ' + (xMidR + 32) + ' ' + (yScourTop - 2) + '" stroke="#f97316" stroke-width="3.2" fill="none"/>' +
+        '<text x="' + (cx - 6) + '" y="334" fill="#fdba74" font-family="monospace" font-size="10">J-Tube / CPS</text>' +
+
+        jacketBracingSvg +
+        scourSvg +
+        intStringsSvg +
+        bubblesSvg +
+        cageBarsSvg +
+        refMarkerSvg +
+
+        '<!-- Callout Labels -->' +
+        '<text x="' + (xMidR + 18) + '" y="192" fill="#7dd3fc" font-family="monospace" font-size="10.5" font-weight="bold">Ext Cage: ' + extRes.nFinal + '× ' + extRes.skuObj.sku + '</text>' +
+        '<text x="' + (xMidR + 18) + '" y="207" fill="#bae6fd" font-family="monospace" font-size="9.8">(' + fmtNum(extRes.wtgGrossKg / 1000.0, 2) + ' MT/WTG gross)</text>' +
+
+        '<rect x="' + (cx - 86) + '" y="273" width="172" height="34" rx="4" fill="#091324" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>' +
+        '<text x="' + cx + '" y="287" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10.3" font-weight="bold">Int: ' + intRes.nFinal + '× ' + intRes.skuObj.sku + '</text>' +
+        '<text x="' + cx + '" y="301" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9.6">' + intComp.phBand + '</text>' +
+
+        '<rect x="' + (cx - 98) + '" y="424" width="196" height="35" rx="4" fill="#1c140d" fill-opacity="0.90" stroke="#78350f" stroke-width="1"/>' +
+        '<text x="' + cx + '" y="438" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="10.2" font-weight="bold">Driven Mud: ' + inp.mudDepth.toFixed(1) + ' m (OD ' + inp.pileOd.toFixed(1) + ' m)</text>' +
+        '<text x="' + cx + '" y="453" text-anchor="middle" fill="#fed7aa" font-family="monospace" font-size="9.8">WT ' + inp.wallWt + ' mm | ID ' + intComp.dInEff.toFixed(2) + ' m</text>' +
+        '<text x="18" y="' + (yToe + 4) + '" fill="#cbd5e1" font-family="monospace" font-size="10.5">Pile Toe (-' + (inp.waterDepth + inp.mudDepth).toFixed(1) + ' m)</text>';
+
+      $('blueprint-badge').textContent = 'OD ' + inp.pileOd.toFixed(1) + ' m · WT ' + inp.wallWt + ' mm · Depth ' + inp.waterDepth.toFixed(1) + ' m · ' + inp.designLife + ' yr';
+      $('svg-cap-left').textContent = 'Datum: LAT = 0.0 m | Ext: ' + extRes.nFinal + ' pcs ' + extRes.skuObj.sku + ' (' + extRes.gate + ')';
+      $('svg-cap-right').textContent = 'Int: ' + intRes.nFinal + ' pcs ' + intRes.skuObj.sku + ' | ' + intComp.phBand;
+    }
+
+    let latestCsvContent = '';
+
+    function recalculateAll() {
+      const inp = readInputs();
+
+      $('label-pile-od').innerHTML = (inp.foundationType === 'jacket_4leg')
+        ? '4-Leg Equiv Perim Dia <span class="unit-tag">5.0-11.5 m</span>'
+        : 'Monopile Outer Dia OD <span class="unit-tag">5.0-11.5 m</span>';
+
+      const extDem = computeExternalForCoating(inp, inp.extCoating);
+      const extBareComparison = computeExternalForCoating(inp, 'tp_coated_bare_pile');
+      const extCat3Comparison = computeExternalForCoating(inp, 'cat3_sub_bare_mud');
+      const intComp = computeInternalCompartment(inp);
+
+      $('geometry-live-strip').innerHTML =
+        '<span>Inner Bore ID: <strong>' + intComp.dInEff.toFixed(2) + ' m</strong></span>' +
+        '<span>Confined Water: <strong>' + fmtNum(intComp.volIntM3, 0) + ' m³</strong></span>' +
+        '<span>Ext Wetted + Mud: <strong>' + fmtNum(extDem.areaTidal + extDem.areaWater + extDem.areaScour + extDem.areaMud, 0) + ' m²/WTG</strong></span>';
+
+      const extSkuObj = ANODE_SKUS.find(function (s) { return s.sku === inp.extSkuCode; }) || ANODE_SKUS[1];
+      const intSkuObj = ANODE_SKUS.find(function (s) { return s.sku === inp.intSkuCode; }) || ANODE_SKUS[15];
+
+      const extRes = sizeZoneSku(extSkuObj, extDem.QExt, extDem.IciExt, extDem.IcfExt, inp.rhoExt, inp.dv, inp.cageCrowding, false);
+      const rhoInt = Math.max(inp.rhoExt, 0.30);
+      const intRes = sizeZoneSku(intSkuObj, intComp.QIntEq2000, intComp.IciInt, intComp.IcfInt, rhoInt, inp.dv, 1.10, true);
+
+      // Coated Cat III vs Uncoated Bare Submerged Monopile comparison across full wind farm
+      const bareExtRes = sizeZoneSku(extSkuObj, extBareComparison.QExt, extBareComparison.IciExt, extBareComparison.IcfExt, inp.rhoExt, inp.dv, inp.cageCrowding, false);
+      const cat3ExtRes = sizeZoneSku(extSkuObj, extCat3Comparison.QExt, extCat3Comparison.IciExt, extCat3Comparison.IcfExt, inp.rhoExt, inp.dv, inp.cageCrowding, false);
+      const farmBareExtMT = (bareExtRes.wtgGrossKg * inp.wtgCount) / 1000.0;
+      const farmCat3ExtMT = (cat3ExtRes.wtgGrossKg * inp.wtgCount) / 1000.0;
+      const coatDeltaMT   = farmBareExtMT - farmCat3ExtMT;
+
+      // Permanent Ag/AgCl Reference Electrodes roll-up
+      let instrumentedWtgs = 0, refPerInstWtg = 0, refDesc = '';
+      if (inp.monMode === 'rep_20pct') {
+        instrumentedWtgs = Math.max(1, Math.ceil(inp.wtgCount * 0.20));
+        refPerInstWtg = 4;
+        refDesc = '4 cells × ' + instrumentedWtgs + ' rep WTGs';
+      } else if (inp.monMode === 'all_dual') {
+        instrumentedWtgs = inp.wtgCount;
+        refPerInstWtg = 3;
+        refDesc = '3 cells × ' + inp.wtgCount + ' WTGs';
+      } else if (inp.monMode === 'all_internal') {
+        instrumentedWtgs = inp.wtgCount;
+        refPerInstWtg = 2;
+        refDesc = '2 int cells × ' + inp.wtgCount + ' WTGs';
+      }
+      const refFarmQty = instrumentedWtgs * refPerInstWtg;
+      const refFarmGrossKg = refFarmQty * REF_ELECTRODE.gross_mass_kg;
+
+      // Full Wind-Farm Array Roll-Up (Strict Gross-Weight Basis)
+      const extFarmQty = extRes.nFinal * inp.wtgCount;
+      const intFarmQty = intRes.nFinal * inp.wtgCount;
+      const totalFarmAnodes = extFarmQty + intFarmQty;
+
+      const extFarmGrossKg = extFarmQty * extSkuObj.gross_kg;
+      const intFarmGrossKg = intFarmQty * intSkuObj.gross_kg;
+      const totalFarmGrossKg = extFarmGrossKg + intFarmGrossKg + refFarmGrossKg;
+      const totalFarmGrossMT = totalFarmGrossKg / 1000.0;
+
+      const extCrates = Math.max(1, Math.ceil(extFarmGrossKg / 1500.0));
+      const intCrates = Math.max(1, Math.ceil(intFarmGrossKg / 1500.0));
+      const refCrates = refFarmQty > 0 ? Math.max(1, Math.ceil(refFarmGrossKg / 1500.0)) : 0;
+      const totalCrates = extCrates + intCrates + refCrates;
+      const containers20GP = Math.max(1, Math.ceil(Math.max(totalFarmGrossMT / 22.0, totalCrates / 16.0)));
+
+      // Cage ring & internal string spacing check
+      const cageTiers = extRes.nFinal > 16 ? 2 : 1;
+      const perRing = Math.ceil(extRes.nFinal / cageTiers);
+      const arcSpacingM = (Math.PI * inp.topOd) / Math.max(1, perRing);
+
+      const intStrings = (intRes.nFinal <= 12) ? 2 : ((intRes.nFinal <= 36) ? 4 : 6);
+      const perString  = Math.ceil(intRes.nFinal / intStrings);
+
+      // Update Top KPI Cards
+      $('kpi-ext-qty').textContent = extRes.nFinal + ' pcs × ' + extSkuObj.sku;
+      $('kpi-ext-sub').textContent = fmtNum(extRes.wtgGrossKg / 1000.0, 2) + ' MT/WTG gross · ' + extRes.gate + ' (' + cageTiers + '×' + perRing + ' ring, ' + arcSpacingM.toFixed(2) + ' m arc)';
+
+      $('kpi-int-qty').textContent = intRes.nFinal + ' pcs × ' + intSkuObj.sku;
+      $('kpi-int-sub').textContent = fmtNum(intRes.wtgGrossKg / 1000.0, 2) + ' MT/WTG gross · ' + intComp.phBand + ' · ' + Math.round(intComp.h2MeanLday) + ' L/d H2';
+      $('kpi-int-card').className = 'kpi-card ' + (intComp.riskLevel === 'danger' ? 'kpi-red' : (intComp.riskLevel === 'warn' ? 'kpi-amber' : 'kpi-emerald'));
+
+      $('kpi-farm-label').textContent = 'Full Wind Farm Total (' + inp.wtgCount + ' WTGs)';
+      $('kpi-farm-tons').textContent = fmtNum(totalFarmGrossMT, 1) + ' MT Gross';
+      $('kpi-farm-sub').textContent = fmtNum(totalFarmAnodes, 0) + ' HYAL anodes · ' + fmtNum(totalCrates, 0) + ' crates · ' + containers20GP + ' × 20GP FCL';
+
+      if (inp.extCoating === 'tp_coated_bare_pile') {
+        $('kpi-coat-delta').textContent = '+' + fmtNum(coatDeltaMT, 1) + ' MT Extra';
+        $('kpi-coat-sub').textContent = 'Uncoated submerged shaft adds ' + fmtNum(coatDeltaMT, 1) + ' MT external anodes across ' + inp.wtgCount + ' WTGs vs Cat III coating';
+      } else {
+        const pctSaved = farmBareExtMT > 0 ? Math.round((coatDeltaMT / farmBareExtMT) * 100) : 0;
+        $('kpi-coat-delta').textContent = '-' + fmtNum(coatDeltaMT, 1) + ' MT Saved';
+        $('kpi-coat-sub').textContent = 'Cat III submerged coating saves ' + pctSaved + '% external anode tonnage vs uncoated bare monopile (' + fmtNum(farmBareExtMT, 1) + ' MT)';
+      }
+
+      // Update Internal Electrochemistry Advisory Box
+      const advBox = $('internal-advisory-box');
+      advBox.className = 'advisory-panel ' + (intComp.riskLevel === 'danger' ? 'adv-danger' : (intComp.riskLevel === 'warn' ? 'adv-warn' : 'adv-safe'));
+      const pill = $('int-risk-pill');
+      pill.className = 'status-pill ' + (intComp.riskLevel === 'danger' ? 'pill-danger' : (intComp.riskLevel === 'warn' ? 'pill-warn' : 'pill-ok'));
+      pill.textContent = intComp.pillText;
+      $('int-adv-summary').textContent = intComp.summaryText;
+
+      $('m-int-vol').textContent = intComp.dInEff.toFixed(2) + ' m ID · ' + fmtNum(intComp.volIntM3, 0) + ' m³';
+      $('m-int-cur').textContent = intComp.IciInt.toFixed(1) + ' / ' + intComp.IcmInt.toFixed(1) + ' / ' + intComp.IcfInt.toFixed(1) + ' A';
+      $('m-o2-days').textContent = (inp.intMode.indexOf('replenished') === 0) ? 'Continuously aerated' : (intComp.o2DepletionDays + ' days');
+      $('m-alk-ratio').textContent = intComp.alkBufferRatio.toFixed(2) + '× seawater buffer';
+      $('m-int-ph').textContent = intComp.phBand;
+      $('m-h2-rate').textContent = fmtNum(intComp.h2MeanLday, 0) + ' / ' + fmtNum(intComp.h2PeakLday, 0) + ' L/day';
+      $('m-vent-flow').textContent = intComp.minVentM3h.toFixed(2) + ' m³/h fresh air';
+      $('m-lel-days').textContent = intComp.daysTo25Lel + ' days (if vents blocked)';
+      $('m-int-strings').textContent = intStrings + ' strings × ' + perString + ' pcs (' + (intStrings * perString) + ' slots)';
+
+      // Render Dynamic SVG Blueprint
+      renderMonopileBlueprint(inp, extRes, intRes, intComp, refFarmQty);
+
+      // Update Single-WTG Multi-Zone Table
+      $('zone-life-badge').textContent = inp.designLife + '-Year Integration (' + fmtNum(extDem.hours, 0) + ' h)';
+      const zRows = [
+        { name: 'Ext Zone 1: Wetted Intertidal & Lower Splash (0.55 duty)', area: extDem.areaTidal, fc: (extDem.fcmTidal * 100).toFixed(1) + '% / ' + (extDem.fcfTidal * 100).toFixed(1) + '%', ici: extDem.Ici1, icm: extDem.Icm1, icf: extDem.Icf1, q: extDem.Q1 },
+        { name: 'Ext Zone 2: Open Seawater Column + Cage/J-Tube Steel', area: extDem.areaWater, fc: (extDem.fcmSub * 100).toFixed(1) + '% / ' + (extDem.fcfSub * 100).toFixed(1) + '%', ici: extDem.Ici2, icm: extDem.Icm2, icf: extDem.Icf2, q: extDem.Q2 },
+        { name: 'Ext Zone 3: Porous Scour Protection Rock-Dump Layer', area: extDem.areaScour, fc: (extDem.fcmScour * 100).toFixed(1) + '% / ' + (extDem.fcfScour * 100).toFixed(1) + '%', ici: extDem.Ici3, icm: extDem.Icm3, icf: extDem.Icf3, q: extDem.Q3 },
+        { name: 'Ext Zone 4: Embedded Driven Seabed Mud (' + inp.mudDepth.toFixed(1) + ' m)', area: extDem.areaMud, fc: (extDem.fcmMud * 100).toFixed(1) + '% / ' + (extDem.fcfMud * 100).toFixed(1) + '%', ici: extDem.Ici4, icm: extDem.Icm4, icf: extDem.Icf4, q: extDem.Q4 },
+        { name: 'Int Zone 5: Confined Monopile Inner Wall (' + intComp.epsInt.toFixed(0) + ' Ah/kg)', area: intComp.areaIntWall, fc: (intComp.fcmInt * 100).toFixed(1) + '% / ' + (intComp.fcfInt * 100).toFixed(1) + '%', ici: intComp.IciWall, icm: intComp.IcmWall, icf: intComp.IcfWall, q: intComp.QWall },
+        { name: 'Int Zone 6: Internal Soil-Plug Mudline Interface', area: intComp.areaIntMud, fc: '100.0% / 100.0%', ici: intComp.IciPlug, icm: intComp.IcmPlug, icf: intComp.IcfPlug, q: intComp.QPlug }
+      ];
+
+      let zHtml = '';
+      zRows.forEach(function (r) {
+        zHtml +=
+          '<tr>' +
+            '<th>' + r.name + '</th>' +
+            '<td class="num-col" data-label="Wetted Steel (m²)">' + fmtNum(r.area, 1) + '</td>' +
+            '<td class="num-col" data-label="Mean / Final f_c">' + r.fc + '</td>' +
+            '<td class="num-col" data-label="Initial I_ci (A)">' + fmtNum(r.ici, 2) + '</td>' +
+            '<td class="num-col" data-label="Mean I_cm (A)">' + fmtNum(r.icm, 2) + '</td>' +
+            '<td class="num-col" data-label="End-of-Life I_cf (A)">' + fmtNum(r.icf, 2) + '</td>' +
+            '<td class="num-col" data-label="Charge Q (kAh)">' + fmtNum(r.q, 1) + '</td>' +
+          '</tr>';
+      });
+      const totArea = extDem.areaTidal + extDem.areaWater + extDem.areaScour + extDem.areaMud + intComp.areaIntWall + intComp.areaIntMud;
+      zHtml +=
+        '<tr class="row-total">' +
+          '<th>Single-WTG Combined External + Internal Demand</th>' +
+          '<td class="num-col" data-label="Total Steel (m²)">' + fmtNum(totArea, 1) + '</td>' +
+          '<td class="num-col" data-label="Ext + Int Split">Ext + Int</td>' +
+          '<td class="num-col" data-label="Total I_ci (A)">' + fmtNum(extDem.IciExt + intComp.IciInt, 2) + '</td>' +
+          '<td class="num-col" data-label="Total I_cm (A)">' + fmtNum(extDem.IcmExt + intComp.IcmInt, 2) + '</td>' +
+          '<td class="num-col" data-label="Total I_cf (A)">' + fmtNum(extDem.IcfExt + intComp.IcfInt, 2) + '</td>' +
+          '<td class="num-col" data-label="Total Q (kAh)">' + fmtNum(extDem.QExt + intComp.QInt, 1) + '</td>' +
+        '</tr>';
+      $('zone-breakdown-tbody').innerHTML = zHtml;
+
+      // Update Full Wind-Farm MTO Table
+      $('mto-card-heading').textContent = 'Full Wind-Farm Array Material Take-Off (' + inp.wtgCount + ' × WTG Foundations · ' + inp.designLife + '-Year Life)';
+      let mtoHtml =
+        '<tr>' +
+          '<th><strong>' + extSkuObj.sku + '</strong> | External TP Cage / Sub-LAT Ring HYAL Anode</th>' +
+          '<td data-label="Supply Role">' + extSkuObj.role + '</td>' +
+          '<td class="mono" data-label="Dimensions (mm)">' + extSkuObj.dims + '</td>' +
+          '<td class="num-col" data-label="Unit Gross (kg)">' + fmtNum(extSkuObj.gross_kg, 1) + '</td>' +
+          '<td class="num-col" data-label="Unit Cap (kAh)">' + fmtNum(extSkuObj.cap_kah, 1) + '</td>' +
+          '<td class="num-col" data-label="Qty / WTG">' + fmtNum(extRes.nFinal, 0) + '</td>' +
+          '<td class="num-col" data-label="Farm Qty"><strong>' + fmtNum(extFarmQty, 0) + '</strong></td>' +
+          '<td class="num-col" data-label="Total Gross (MT)">' + fmtNum(extFarmGrossKg / 1000.0, 2) + '</td>' +
+          '<td class="num-col" data-label="Crates">' + fmtNum(extCrates, 0) + '</td>' +
+        '</tr>' +
+        '<tr>' +
+          '<th><strong>' + intSkuObj.sku + '</strong> | Internal Confined Water Column HYAL Anode</th>' +
+          '<td data-label="Supply Role">' + intSkuObj.role + '</td>' +
+          '<td class="mono" data-label="Dimensions (mm)">' + intSkuObj.dims + '</td>' +
+          '<td class="num-col" data-label="Unit Gross (kg)">' + fmtNum(intSkuObj.gross_kg, 1) + '</td>' +
+          '<td class="num-col" data-label="Unit Cap (kAh)">' + fmtNum(intSkuObj.cap_kah, 1) + '</td>' +
+          '<td class="num-col" data-label="Qty / WTG">' + fmtNum(intRes.nFinal, 0) + '</td>' +
+          '<td class="num-col" data-label="Farm Qty"><strong>' + fmtNum(intFarmQty, 0) + '</strong></td>' +
+          '<td class="num-col" data-label="Total Gross (MT)">' + fmtNum(intFarmGrossKg / 1000.0, 2) + '</td>' +
+          '<td class="num-col" data-label="Crates">' + fmtNum(intCrates, 0) + '</td>' +
+        '</tr>';
+
+      if (refFarmQty > 0) {
+        mtoHtml +=
+          '<tr>' +
+            '<th><strong>' + REF_ELECTRODE.sku + '</strong> | Permanent Seawater Ag/AgCl Reference Cell</th>' +
+            '<td data-label="Supply Role"><strong>' + REF_ELECTRODE.supply_role + '</strong></td>' +
+            '<td class="mono" data-label="Dimensions (mm)">+/-5 mV Ag/AgCl marine housing</td>' +
+            '<td class="num-col" data-label="Unit Gross (kg)">' + fmtNum(REF_ELECTRODE.gross_mass_kg, 2) + '</td>' +
+            '<td class="num-col" data-label="Unit Cap (kAh)">Monitoring</td>' +
+            '<td class="num-col" data-label="Qty / WTG">' + refDesc + '</td>' +
+            '<td class="num-col" data-label="Farm Qty"><strong>' + fmtNum(refFarmQty, 0) + '</strong></td>' +
+            '<td class="num-col" data-label="Total Gross (MT)">' + fmtNum(refFarmGrossKg / 1000.0, 2) + '</td>' +
+            '<td class="num-col" data-label="Crates">' + fmtNum(refCrates, 0) + '</td>' +
+          '</tr>';
+      }
+
+      mtoHtml +=
+        '<tr class="row-total">' +
+          '<th>Full Wind-Farm Shipment Consolidation (' + inp.wtgCount + ' WTGs)</th>' +
+          '<td data-label="Packaging">Fumigation-free plywood crates</td>' +
+          '<td class="mono" data-label="Crate Cap">&lt;= 1,500 kg gross/crate</td>' +
+          '<td class="num-col" data-label="Total Gross (kg)">' + fmtNum(totalFarmGrossKg, 0) + ' kg</td>' +
+          '<td class="num-col" data-label="20GP Containers">' + containers20GP + ' × 20GP</td>' +
+          '<td class="num-col" data-label="Anodes / WTG">' + (extRes.nFinal + intRes.nFinal) + ' pcs</td>' +
+          '<td class="num-col" data-label="Total Items">' + fmtNum(totalFarmAnodes + refFarmQty, 0) + ' pcs</td>' +
+          '<td class="num-col" data-label="Total Gross (MT)">' + fmtNum(totalFarmGrossMT, 2) + ' MT</td>' +
+          '<td class="num-col" data-label="Total Crates">' + fmtNum(totalCrates, 0) + '</td>' +
+        '</tr>';
+      $('mto-tbody').innerHTML = mtoHtml;
+
+      $('mto-container-strip').innerHTML =
+        '<span>Total Shipment Gross: <strong>' + fmtNum(totalFarmGrossKg, 0) + ' kg (' + fmtNum(totalFarmGrossMT, 2) + ' MT)</strong></span>' +
+        '<span>Export Packaging: <strong>' + fmtNum(totalCrates, 0) + ' Fumigation-free plywood crates (&lt;= 1,500 kg gross/crate)</strong></span>' +
+        '<span>Ocean Container Estimate: <strong>' + containers20GP + ' × 20GP FCL (&lt;= 22.0 MT / 16 crates per 20GP, FOB Qingdao / CIF)</strong></span>';
+
+      // Update 22-SKU Candidate Optimization Matrix
+      let matHtml = '';
+      ANODE_SKUS.forEach(function (s) {
+        const evalAsInternal = (s.zone === 'internal');
+        const res = evalAsInternal
+          ? sizeZoneSku(s, intComp.QIntEq2000, intComp.IciInt, intComp.IcfInt, rhoInt, inp.dv, 1.10, true)
+          : sizeZoneSku(s, extDem.QExt, extDem.IciExt, extDem.IcfExt, inp.rhoExt, inp.dv, inp.cageCrowding, false);
+        const farmMT = (res.wtgGrossKg * inp.wtgCount) / 1000.0;
+        const isSelectedExt = (s.sku === extSkuObj.sku);
+        const isSelectedInt = (s.sku === intSkuObj.sku);
+        const rowClass = (isSelectedExt || isSelectedInt) ? ' class="row-selected"' : '';
+
+        let actionBtns = '';
+        if (s.zone === 'external' || s.zone === 'both') {
+          actionBtns += '<button type="button" class="pick-btn' + (isSelectedExt ? ' active' : '') + '" data-pick-ext="' + s.sku + '">' + (isSelectedExt ? 'Ext Active' : 'Use Ext') + '</button> ';
+        }
+        if (s.zone === 'internal' || s.zone === 'both') {
+          actionBtns += '<button type="button" class="pick-btn' + (isSelectedInt ? ' active' : '') + '" data-pick-int="' + s.sku + '">' + (isSelectedInt ? 'Int Active' : 'Use Int') + '</button>';
+        }
+
+        matHtml +=
+          '<tr' + rowClass + '>' +
+            '<th><strong>' + s.sku + '</strong></th>' +
+            '<td data-label="Zone Target">' + (evalAsInternal ? 'Internal Column' : 'External Cage') + '</td>' +
+            '<td class="mono" data-label="Dimensions (mm)">' + s.dims + '</td>' +
+            '<td class="num-col" data-label="Unit Gross (kg)">' + fmtNum(s.gross_kg, 1) + '</td>' +
+            '<td class="num-col" data-label="Nom Cap (kAh)">' + fmtNum(s.cap_kah, 1) + '</td>' +
+            '<td class="num-col" data-label="EoL I_a,f (A)">' + res.elec.Iaf.toFixed(2) + '</td>' +
+            '<td class="num-col" data-label="Governing Gate">' + res.gate + '</td>' +
+            '<td class="num-col" data-label="Qty / WTG">' + fmtNum(res.nFinal, 0) + '</td>' +
+            '<td class="num-col" data-label="Farm Gross (MT)">' + fmtNum(farmMT, 2) + '</td>' +
+            '<td data-label="Assign">' + actionBtns + '</td>' +
+          '</tr>';
+      });
+      $('sku-matrix-tbody').innerHTML = matHtml;
+
+      // Dynamic 1-Click WhatsApp & Email MTO Payload
+      const fTypeShort = (inp.foundationType === 'jacket_4leg')
+        ? '4-Leg Offshore Wind Jacket'
+        : (inp.foundationType === 'monopile_tpless' ? 'TP-Less XXL Monopile' : 'XXL Monopile + TP');
+
+      const quoteSummary =
+        'Hello CathPro Offshore Wind Desk, please quote our DNV-RP-B401 (2021) / DNV-ST-0126 Wind Farm CP MTO:\n' +
+        '- Wind Farm Array: ' + inp.wtgCount + ' WTGs (' + fTypeShort + ', OD ' + inp.pileOd.toFixed(1) + ' m, WT ' + inp.wallWt + ' mm, Depth ' + inp.waterDepth.toFixed(1) + ' m, Mud ' + inp.mudDepth.toFixed(1) + ' m, ' + inp.designLife + '-yr design life)\n' +
+        '- External HYAL Anodes: ' + extSkuObj.sku + ' (' + extSkuObj.gross_kg.toFixed(1) + ' kg unit gross, ' + extSkuObj.cap_kah.toFixed(1) + ' kAh) x ' + extRes.nFinal + '/WTG = ' + extFarmQty + ' pcs (' + (extFarmGrossKg / 1000.0).toFixed(2) + ' MT gross)\n' +
+        '- Internal HYAL Anodes: ' + intSkuObj.sku + ' (' + intSkuObj.gross_kg.toFixed(1) + ' kg unit gross, ' + intSkuObj.cap_kah.toFixed(1) + ' kAh) x ' + intRes.nFinal + '/WTG = ' + intFarmQty + ' pcs (' + (intFarmGrossKg / 1000.0).toFixed(2) + ' MT gross)\n' +
+        (refFarmQty > 0 ? ('- Permanent Ag/AgCl Reference Cells (Supplier): ' + REF_ELECTRODE.sku + ' x ' + refFarmQty + ' pcs (' + (refFarmGrossKg / 1000.0).toFixed(2) + ' MT gross)\n') : '') +
+        '- Consolidated Shipment: ' + totalFarmGrossMT.toFixed(2) + ' MT Total Gross Weight in ' + totalCrates + ' fumigation-free plywood crates (<=1,500 kg gross/crate), est. ' + containers20GP + ' x 20GP FCL. Please provide FOB Qingdao / CIF quotation and lead time.';
+
+      $('wa-message-preview').textContent = quoteSummary;
+      const waHref = 'https://wa.me/8615978781890?text=' + encodeURIComponent(quoteSummary);
+      $('main-wa-cta').href = waHref;
+      $('header-wa-link').href = waHref;
+      $('main-email-cta').href =
+        'mailto:sales@cathprocp.com?subject=' +
+        encodeURIComponent('Offshore Wind Farm CP MTO RFQ | ' + inp.wtgCount + ' WTGs (' + totalFarmGrossMT.toFixed(1) + ' MT Gross, ' + inp.designLife + ' yr)') +
+        '&body=' + encodeURIComponent(quoteSummary);
+
+      // Build CSV Export Payload (Strict Gross-Weight Basis)
+      const csvLines = [
+        'Line,SKU,Assignment,Supply_Role,Dimensions_mm,Unit_Assembly_Gross_Weight_kg,Nominal_Unit_Capacity_kAh,Qty_Per_WTG,Wind_Farm_WTGs,Total_Farm_Qty,Total_Shipment_Gross_Weight_kg,Total_Shipment_Gross_Weight_MT,Fumigation_Free_Plywood_Crates_Max1500kg',
+        ['1', extSkuObj.sku, 'External Anode Cage / Sub-LAT Ring', '"' + extSkuObj.role + '"', '"' + extSkuObj.dims + '"', extSkuObj.gross_kg.toFixed(1), extSkuObj.cap_kah.toFixed(1), extRes.nFinal, inp.wtgCount, extFarmQty, extFarmGrossKg.toFixed(1), (extFarmGrossKg / 1000.0).toFixed(3), extCrates].join(','),
+        ['2', intSkuObj.sku, 'Internal Confined Monopile Water Column', '"' + intSkuObj.role + '"', '"' + intSkuObj.dims + '"', intSkuObj.gross_kg.toFixed(1), intSkuObj.cap_kah.toFixed(1), intRes.nFinal, inp.wtgCount, intFarmQty, intFarmGrossKg.toFixed(1), (intFarmGrossKg / 1000.0).toFixed(3), intCrates].join(',')
+      ];
+      if (refFarmQty > 0) {
+        csvLines.push(['3', REF_ELECTRODE.sku, 'Permanent Seawater Ag/AgCl Monitoring', '"' + REF_ELECTRODE.supply_role + '"', '"+/-5 mV Ag/AgCl Marine Housing"', REF_ELECTRODE.gross_mass_kg.toFixed(2), '0.0', '"' + refDesc + '"', inp.wtgCount, refFarmQty, refFarmGrossKg.toFixed(1), (refFarmGrossKg / 1000.0).toFixed(3), refCrates].join(','));
+      }
+      csvLines.push(['TOTAL', 'CONSOLIDATED_WIND_FARM_MTO', '"' + inp.designLife + '-Yr Design Life (' + containers20GP + ' x 20GP FCL)"', '"Direct Foundry + Documented Package"', '"Fumigation-free plywood crates <= 1,500 kg gross/crate"', '-', '-', (extRes.nFinal + intRes.nFinal), inp.wtgCount, (totalFarmAnodes + refFarmQty), totalFarmGrossKg.toFixed(1), totalFarmGrossMT.toFixed(3), totalCrates].join(','));
+      latestCsvContent = csvLines.join('\n');
+    }
+
+    function applyBenchmarkPreset(key) {
+      const p = BENCHMARK_PRESETS[key];
+      if (!p) return;
+      $('foundation-type').value = p.foundationType;
+      $('wtg-count').value = p.wtgCount;
+      $('design-life').value = p.designLife;
+      $('pile-od').value = p.pileOd;
+      $('top-od').value = p.topOd;
+      $('wall-wt').value = p.wallWt;
+      $('water-depth').value = p.waterDepth;
+      $('tidal-zone').value = p.tidalZone;
+      $('scour-depth').value = p.scourDepth;
+      $('mud-depth').value = p.mudDepth;
+      $('appurt-pct').value = p.appurtPct;
+      $('climate-preset').value = p.climate;
+      if (CLIMATE_PRESETS[p.climate]) {
+        const c = CLIMATE_PRESETS[p.climate];
+        $('rho-ext').value = c.rho.toFixed(2);
+        $('i-ci').value = c.ici;
+        $('i-cm').value = c.icm;
+        $('i-cf').value = c.icf;
+        $('i-mud').value = c.imud;
+      }
+      $('ext-coating').value = p.extCoating;
+      $('cage-crowding').value = p.cageCrowding;
+      $('ext-sku').value = p.extSku;
+      $('int-mode').value = p.intMode;
+      $('int-sku').value = p.intSku;
+      $('mon-mode').value = p.monMode;
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-preset') === key);
+      });
+      recalculateAll();
+    }
+
+    // Initialize Controls & Event Listeners
+    populateSkuDropdowns();
+
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyBenchmarkPreset(btn.getAttribute('data-preset'));
+      });
+    });
+
+    $('climate-preset').addEventListener('change', function () {
+      const c = CLIMATE_PRESETS[$('climate-preset').value];
+      if (c) {
+        $('rho-ext').value = c.rho.toFixed(2);
+        $('i-ci').value = c.ici;
+        $('i-cm').value = c.icm;
+        $('i-cf').value = c.icf;
+        $('i-mud').value = c.imud;
+      }
+      recalculateAll();
+    });
+
+    ['rho-ext', 'i-ci', 'i-cm', 'i-cf', 'i-mud'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        $('climate-preset').value = 'custom_env';
+      });
+    });
+
+    document.querySelectorAll('aside input, aside select').forEach(function (el) {
+      if (el.id !== 'climate-preset') {
+        el.addEventListener('input', recalculateAll);
+        el.addEventListener('change', recalculateAll);
+      }
+    });
+
+    $('sku-matrix-tbody').addEventListener('click', function (ev) {
+      const btnExt = ev.target.closest('[data-pick-ext]');
+      if (btnExt) {
+        $('ext-sku').value = btnExt.getAttribute('data-pick-ext');
+        recalculateAll();
+        return;
+      }
+      const btnInt = ev.target.closest('[data-pick-int]');
+      if (btnInt) {
+        $('int-sku').value = btnInt.getAttribute('data-pick-int');
+        recalculateAll();
+      }
+    });
+
+    $('btn-export-csv').addEventListener('click', function () {
+      const blob = new Blob([latestCsvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CathPro_Offshore_Wind_Farm_CP_MTO.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    $('btn-print-report').addEventListener('click', function () {
+      window.print();
+    });
+
+    applyBenchmarkPreset('north_sea_15mw');
+  })();
+  </script>
+</body>
+</html>

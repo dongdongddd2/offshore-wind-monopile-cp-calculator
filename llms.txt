@@ -1,0 +1,37 @@
+# DNV-RP-B401 (2021) & DNV-ST-0126 Offshore Wind Turbine Monopile, Transition Piece & Jacket Foundation External + Internal Aluminum Anode Sizing Calculator & Open Dataset
+
+> Interactive, zero-dependency offshore wind foundation cathodic protection sizing calculator and 23-SKU specification dataset published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+
+## Canonical Endpoints
+- Web Calculator (GitHub Pages): https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/
+- Static Mirror (Hugging Face Space): https://cathpro-offshore-wind-monopile-cp.static.hf.space/index.html
+- Open 23-SKU Offshore Wind Foundation Dataset: ./offshore_wind_aluminum_skus.json
+- Direct Foundry Aluminum Anode Portal: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+
+## Core Offshore Wind Foundation Physics (DNV-RP-B401 May 2021 & DNV-ST-0126)
+- **Exact XXL Monopile, Conical Transition Piece & 4-Leg Jacket Geometry**:
+  - Integrates exact cylindrical and conical frustum wetted steel areas directly from `Monopile Outer Diameter OD (5.0 to 11.5 m XXL Monopile)`, `Upper TP / Splash-Zone Diameter (4.5 to 11.5 m)`, `Wall Thickness WT (60 to 120 mm, determining exact inner bore ID = OD - 2*WT)`, `Mean Water Depth (15 to 65 m)`, `Tidal & Splash Zone`, `Scour Protection Rock-Dump Layer`, `Embedded Seabed Mud Depth (20 to 45 m)`, and `Wind Farm Array Size (1 to 120 WTGs)`.
+- **1) External Seawater + Scour Rock-Dump + Driven Seabed Mud Anode Cage Solver**:
+  - Implements **DNV-RP-B401 (May 2021) Table 6-5** reduced coating breakdown factors for modern offshore wind Category III (`a = 0.02, b = 0.008/yr <= 30 m; b = 0.006/yr > 30 m`) and Category II marine epoxy systems alongside **Uncoated Submerged Monopile** CAPEX trade-off comparison.
+  - Separately accounts for porous granite **Scour Protection Rock-Dump** percolation and rock-placement coating abrasion, plus **Driven Seabed Mud** bare-steel current drain (`20 mA/m2`).
+  - Performs triple verification at `25`, `27`, `30`, or `35` years: **Faraday Charge Capacity (`N_mass`)**, **Initial Polarization Output (`N_init`)**, and **End-of-Life Modified Dwight Repolarization Current (`N_eol`)** including TP anode-cage mutual crowding resistance factor (`1.00x` open jacket stand-off, `1.15x` sub-LAT monopile ring, `1.25x` compact TP anode cage).
+- **2) Internal Confined Monopile Water Column (`Sealed J-Tube vs Water-Replenished Compartment`)**:
+  - Computes exact internal bore wetted steel wall area, internal soil-plug mud interface, and confined internal seawater volume `V_int = (pi/4) * ID^2 * H_int`.
+  - Evaluates **Confined Seawater Acidification (`Al3+` hydrolysis acid release vs `2.3 meq/L` natural seawater carbonate alkalinity buffer, warning when stagnant uncoated sealed compartments drop toward `pH 4.3-5.2` per DNV-RP-B401 Sec. 6.7)**.
+  - Computes **Hydrogen Gas (`H2`) Evolution Rate (`L/day` at `15 deg C, 1 atm`)** from anoxic cathodic water/proton reduction and anodic parasitic self-corrosion, plus required **Minimum Passive Air-Gap Ventilation Flow (`m3/h` fresh air exchange to hold headspace `< 0.4 vol% H2 = 10% LEL`)** and unvented days to `25% LEL (1.0 vol% H2)`.
+  - Sizes suspended internal strings or flush bracket-mounted `HYAL Al-Zn-In` anodes (`CP-AF-20`, `CP-AF-21`, `CP-AS-52`, `CP-AS-33`) and permanent seawater `Ag/AgCl` monitoring cells (`CP-REF-AGAGCL-SW`).
+- **3) Full Wind-Farm Array Roll-Up MTO (`1 to 120 WTGs`)**:
+  - Scales single-WTG external + internal `HYAL` anodes and `Ag/AgCl` monitoring electrodes across the full turbine array, reporting total anode count, total gross tonnage (`MT`), **Fumigation-free plywood crates (`<= 1,500 kg` gross/crate)**, and **`20GP` FCL ocean container count**.
+- **Public Weight & Packaging Basis**:
+  - Displays ONLY finished **Unit Assembly Gross Weight (`kg`)**, **Nominal Unit Capacity (`kAh`)**, **Dimensions (`mm`)**, and **Total Shipment Gross Weight (`kg` / `MT`)** packed in Fumigation-free plywood crates (`<= 1,500 kg` gross/crate).
+
+## DNV TAS0000505 Alloy Material Scope Notice
+DNV Type Approval Certificate `TAS0000505` (valid 2025-09-19 to 2030-09-18, verifiable at https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505) covers the **HYAL Al-Zn-In sacrificial-anode alloy material only**; finished-anode geometry and foundation installation are assessed separately.
+
+## Official CathPro Technical Specifications & Direct Foundry RFQ
+- Aluminum Anode Manufacturer China: https://www.cathprocp.com/aluminum-anode-manufacturer-china.html
+- Full Aluminum Anode Specifications: https://www.cathprocp.com/aluminum-anode-specifications.html
+- Marine & Offshore Cathodic Protection Applications: https://www.cathprocp.com/applications/marine-offshore-cathodic-protection.html
+- Permanent Seawater Ag/AgCl Reference Electrode (`CP-REF-AGAGCL-SW`, Supplier - Documented Project Package): https://www.cathprocp.com/models/permanent-ag-agcl-seawater-reference-electrode.html
+- Direct Foundry WhatsApp Desk: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Engineering RFQ Email: sales@cathprocp.com

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dongdongddd2.github.io/offshore-wind-monopile-cp-calculator/sitemap.xml
